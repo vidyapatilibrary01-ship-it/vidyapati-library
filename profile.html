@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en" class="overflow-x-hidden">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Library Profile | Vidyapati Library</title>
+    
+    <!-- Tailwind CSS Framework -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- MASTER COLOR VARIABLES -->
+    <style>
+        :root {
+            --bg-white: #ffffff;
+            --bg-subtle: #f8fafc;
+            --primary-blue: #0f2942;
+            --blue-hover: #1e3a5f;
+            --accent-red: #dc2626;
+            --red-hover: #b91c1c;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border-color: #e2e8f0;
+        }
+
+        html {
+            font-size: 13.5px;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+        @media (min-width: 640px) {
+            html {
+                font-size: 16px;
+            }
+        }
+
+        body {
+            max-width: 100%;
+            overflow-x: hidden;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-subtle);
+            color: var(--text-main);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in {
+            animation: fadeIn 0.22s ease-out;
+        }
+    </style>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        themeWhite: 'var(--bg-white)',
+                        themeSubtle: 'var(--bg-subtle)',
+                        themeBlue: 'var(--primary-blue)',
+                        themeBlueHover: 'var(--blue-hover)',
+                        themeRed: 'var(--accent-red)',
+                        themeRedHover: 'var(--red-hover)',
+                        themeText: 'var(--text-main)',
+                        themeMuted: 'var(--text-muted)',
+                        themeBorder: 'var(--border-color)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased selection:bg-themeRed selection:text-themeWhite">
+
+    <!-- ==================== 1. TOP HEADER ==================== -->
+    <header class="sticky top-0 z-40 bg-themeWhite/95 backdrop-blur-md border-b border-themeBorder">
+        <div class="max-w-4xl mx-auto px-3.5 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between">
+            
+            <div class="flex items-center gap-2.5 sm:gap-3 select-none min-w-0">
+                <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-themeBlue text-themeWhite flex items-center justify-center text-xs sm:text-sm shadow-xs relative overflow-hidden shrink-0">
+                    <i class="fa-solid fa-user-gear"></i>
+                    <span class="absolute bottom-0 inset-x-0 h-1 bg-themeRed"></span>
+                </div>
+                <div class="min-w-0">
+                    <span class="font-heading text-base sm:text-xl font-extrabold text-themeBlue tracking-tight block leading-none truncate">
+                        Library <span class="text-themeRed">Profile</span>
+                    </span>
+                    <p class="text-[8px] sm:text-[10px] font-semibold text-themeMuted tracking-widest uppercase mt-0.5 truncate">Campus Configuration</p>
+                </div>
+            </div>
+
+            <a href="dashboard.html" class="inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-themeSubtle border border-themeBorder text-themeBlue text-xs font-bold hover:border-themeBlue transition shrink-0">
+                <i class="fa-solid fa-arrow-left text-themeRed"></i>
+                <span>Dashboard</span>
+            </a>
+
+        </div>
+    </header>
+
+    <!-- ==================== 2. MAIN WORKSPACE ==================== -->
+    <main class="flex-1 max-w-4xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-5 sm:py-8 space-y-5 sm:space-y-6">
+
+        <!-- Success Alert Toast -->
+        <div id="saveSuccessToast" class="hidden p-3.5 sm:p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold flex items-center justify-between fade-in">
+            <span><i class="fa-solid fa-circle-check text-emerald-600 mr-1.5 text-sm"></i> Profile saved! All pages are now synced live.</span>
+            <button type="button" onclick="document.getElementById('saveSuccessToast').classList.add('hidden')" class="underline text-themeBlue cursor-pointer">Dismiss</button>
+        </div>
+
+        <!-- ==================== MODE A: READ-ONLY VIEW MODE (DEFAULT ON LOAD) ==================== -->
+        <div id="viewProfileSection" class="space-y-5 sm:space-y-6 fade-in">
+            
+            <!-- Top Identity Banner -->
+            <div class="bg-themeBlue text-themeWhite rounded-2xl p-5 sm:p-7 shadow-md relative overflow-hidden">
+                <div class="absolute right-0 top-0 w-36 h-36 bg-themeRed/15 rounded-bl-full pointer-events-none"></div>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/10 text-amber-300 text-[10px] font-bold uppercase tracking-wider">
+                    <i class="fa-solid fa-circle-check"></i> Active Cloud Profile
+                </span>
+                <h1 id="viewLibName" class="font-heading text-xl sm:text-3xl font-extrabold mt-2">
+                    Loading...
+                </h1>
+                <p id="viewAddress" class="text-xs sm:text-sm text-slate-300 mt-1.5">
+                    <i class="fa-solid fa-location-dot text-themeRed mr-1.5"></i> --
+                </p>
+            </div>
+
+            <!-- Library Details Grid -->
+            <div class="bg-themeWhite rounded-2xl border border-themeBorder p-4 sm:p-6 shadow-2xs space-y-4">
+                <div class="border-b border-themeBorder pb-3">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-themeRed">Campus Overview</span>
+                    <h2 class="font-heading text-base sm:text-lg font-extrabold text-themeBlue">Library Information</h2>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
+                    <div class="p-3.5 sm:p-4 rounded-xl bg-themeSubtle border border-themeBorder">
+                        <span class="text-[9px] sm:text-[10px] font-bold uppercase text-themeMuted block">Total Study Seats</span>
+                        <p id="viewTotalSeats" class="font-heading text-lg sm:text-2xl font-extrabold text-themeBlue mt-1">--</p>
+                    </div>
+
+                    <div class="p-3.5 sm:p-4 rounded-xl bg-themeSubtle border border-themeBorder">
+                        <span class="text-[9px] sm:text-[10px] font-bold uppercase text-themeMuted block">Operating Hours</span>
+                        <p id="viewHours" class="font-heading text-xs sm:text-base font-extrabold text-themeText mt-1.5">--</p>
+                    </div>
+
+                    <div class="p-3.5 sm:p-4 rounded-xl bg-themeSubtle border border-themeBorder">
+                        <span class="text-[9px] sm:text-[10px] font-bold uppercase text-themeMuted block">Contact Phone</span>
+                        <p id="viewPhone" class="font-heading text-xs sm:text-base font-extrabold text-themeText mt-1.5">--</p>
+                    </div>
+
+                    <div class="p-3.5 sm:p-4 rounded-xl bg-themeSubtle border border-themeBorder">
+                        <span class="text-[9px] sm:text-[10px] font-bold uppercase text-themeMuted block">Booking WhatsApp</span>
+                        <p id="viewWhatsapp" class="font-heading text-xs sm:text-base font-extrabold text-emerald-700 mt-1.5">--</p>
+                    </div>
+
+                    <div class="col-span-2 p-3.5 sm:p-4 rounded-xl bg-themeSubtle border border-themeBorder">
+                        <span class="text-[9px] sm:text-[10px] font-bold uppercase text-themeMuted block">Official Email</span>
+                        <p id="viewEmail" class="font-heading text-xs sm:text-base font-extrabold text-themeBlue mt-1.5 truncate">--</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active Shifts & Fees Display -->
+            <div class="bg-themeWhite rounded-2xl border border-themeBorder p-4 sm:p-6 shadow-2xs space-y-4">
+                <div class="flex items-center justify-between border-b border-themeBorder pb-3">
+                    <div>
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-themeRed">Student Schedule &amp; Pricing</span>
+                        <h2 class="font-heading text-base sm:text-lg font-extrabold text-themeBlue">Active Shifts &amp; Monthly Fees</h2>
+                    </div>
+                    <span id="viewShiftBadge" class="px-2.5 py-1 rounded-lg bg-themeSubtle border border-themeBorder text-xs font-extrabold text-themeBlue">
+                        -- Shifts
+                    </span>
+                </div>
+
+                <div id="viewShiftsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3.5">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+
+            <!-- Bottom Edit Profile Trigger Button -->
+            <div class="pt-1 flex justify-end">
+                <button type="button" onclick="toggleEditMode(true)" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-themeBlue text-themeWhite font-heading font-bold text-xs sm:text-sm hover:bg-themeBlueHover shadow-md transition flex items-center justify-center gap-2.5 cursor-pointer">
+                    <i class="fa-solid fa-pen-to-square text-themeRed"></i>
+                    <span>Edit Profile</span>
+                </button>
+            </div>
+
+        </div>
+
+        <!-- ==================== MODE B: EDIT MODE (OPENS ON "EDIT PROFILE" CLICK) ==================== -->
+        <form id="editProfileForm" class="hidden space-y-5 sm:space-y-6 fade-in">
+
+            <!-- Section 1: Edit Basic Details -->
+            <div class="bg-themeWhite rounded-2xl border-2 border-themeBlue/20 p-4 sm:p-6 shadow-sm space-y-4 sm:space-y-5">
+                <div class="flex items-center justify-between border-b border-themeBorder pb-3">
+                    <div>
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-themeRed">Editing Mode</span>
+                        <h2 class="font-heading text-base sm:text-lg font-extrabold text-themeBlue">Edit Library Details</h2>
+                    </div>
+                    <button type="button" onclick="toggleEditMode(false)" class="text-xs font-bold text-themeMuted hover:text-themeRed cursor-pointer">
+                        <i class="fa-solid fa-xmark mr-1"></i> Cancel
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
+                    <div>
+                        <label class="block text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-themeText mb-1">
+                            Library Name <span class="text-themeRed">*</span>
+                        </label>
+                        <input type="text" id="inputLibName" required class="w-full px-3.5 py-2.5 rounded-xl border border-themeBorder bg-themeSubtle/40 focus:bg-themeWhite focus:outline-none focus:border-themeBlue text-xs sm:text-sm font-medium">
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-themeText mb-1">
+                            Total Study Seats <span class="text-themeRed">*</span>
+                        </label>
+                        <input type="number" id="inputTotalSeats" required min="10" max="200" step="1" class="w-full px-3.5 py-2.5 rounded-xl border border-themeBorder bg-themeSubtle/40 focus:bg-themeWhite focus:outline-none focus:border-themeBlue text-xs sm:text-sm font-bold text-themeBlue">
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-themeText mb-1">
+                            Contact Phone (Display) <span class="text-themeRed">*</span>
+                        </label>
+                        <input type="text" id="inputPhoneDisplay" required placeholder="+91 91234 56789" class="w-full px-3.5 py-2.5 rounded-xl border border-themeBorder bg-themeSubtle/40 focus:bg-themeWhite focus:outline-none focus:border-themeBlue text-xs sm:text-sm font-medium">
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-themeText mb-1">
+                            WhatsApp Number (With 91) <span class="text-themeRed">*</span>
+                        </label>
+                        <input type="tel" id="inputWhatsapp" required pattern="[0-9]{12}" maxlength="12" placeholder="919123456789" class="w-full px-3.5 py-2.5 rounded-xl border border-themeBorder bg-themeSubtle/40 focus:bg-themeWhite focus:outline-none focus:border-themeBlue text-xs sm:text-sm font-medium">
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-themeText mb-1">
+                            Official Email <span class="text-themeRed">*</span>
+                        </label>
+                        <input type="email" id="inputEmail" required placeholder="contact@vidyapatilibrary.in" class="w-full px-3.5 py-2.5 rounded-xl border border-themeBorder bg-themeSubtle/40 focus:bg-themeWhite focus:outline-none focus:border-themeBlue text-xs sm:text-sm font-medium">
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-themeText mb-1">
+                            Daily Operating Hours <span class="text-themeRed">*</span>
+                        </label>
+                        <input type="text" id="inputHours" required placeholder="07:00 AM – 10:00 PM" class="w-full px-3.5 py-2.5 rounded-xl border border-themeBorder bg-themeSubtle/40 focus:bg-themeWhite focus:outline-none focus:border-themeBlue text-xs sm:text-sm font-medium">
+                    </div>
+
+                    <div class="sm:col-span-2">
+                        <label class="block text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-themeText mb-1">
+                            Campus Address <span class="text-themeRed">*</span>
+                        </label>
+                        <input type="text" id="inputAddress" required class="w-full px-3.5 py-2.5 rounded-xl border border-themeBorder bg-themeSubtle/40 focus:bg-themeWhite focus:outline-none focus:border-themeBlue text-xs sm:text-sm font-medium">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2: Edit Shifts, Timings & Fees -->
+            <div class="bg-themeWhite rounded-2xl border-2 border-themeBlue/20 p-4 sm:p-6 shadow-sm space-y-4 sm:space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-themeBorder pb-3">
+                    <div>
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-themeRed">Schedule &amp; Pricing Editor</span>
+                        <h2 class="font-heading text-base sm:text-lg font-extrabold text-themeBlue">Edit Shifts, Timings &amp; Fees</h2>
+                    </div>
+                    <button type="button" onclick="addNewShiftRow()" class="inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-themeBlue text-themeWhite text-xs font-bold hover:bg-themeBlueHover transition cursor-pointer">
+                        <i class="fa-solid fa-plus text-themeRed"></i>
+                        <span>Add Shift</span>
+                    </button>
+                </div>
+
+                <div id="shiftsEditorContainer" class="space-y-3"></div>
+            </div>
+
+            <!-- Save & Cancel Action Bar -->
+            <div class="flex flex-col-reverse sm:flex-row items-center justify-between gap-2.5 pt-1">
+                <button type="button" onclick="toggleEditMode(false)" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-themeWhite border border-themeBorder text-themeMuted hover:text-themeText text-xs font-bold transition cursor-pointer">
+                    Cancel Editing
+                </button>
+
+                <button id="saveProfileBtn" type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-themeRed text-themeWhite font-heading font-bold text-xs sm:text-sm hover:bg-themeRedHover shadow-md transition flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    <span>Save Changes to Cloud</span>
+                </button>
+            </div>
+
+        </form>
+
+    </main>
+
+    <!-- ==================== 3. FOOTER ==================== -->
+    <footer class="bg-themeBlue text-themeWhite border-t-4 border-themeRed py-4 sm:py-5 mt-6">
+        <div class="max-w-4xl mx-auto px-3.5 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-1.5 text-[11px] sm:text-xs text-slate-300">
+            <p><strong class="text-themeWhite">Vidyapati Library</strong> • Campus Profile</p>
+            <p>&copy; 2026 Vidyapati Library, Mahendru, Patna</p>
+        </div>
+    </footer>
+
+    <!-- ==================== 4. FIREBASE PROFILE SYNC ENGINE ==================== -->
+    <script type="module">
+        import { LibraryAPI } from "./firebase-api.js";
+
+        let currentSettings = null;
+        let editableShifts = [];
+
+        async function loadAndRenderView() {
+            currentSettings = await LibraryAPI.getSettings();
+
+            document.getElementById('viewLibName').innerText = currentSettings.libraryName;
+            document.getElementById('viewAddress').innerHTML = `<i class="fa-solid fa-location-dot text-themeRed mr-1.5"></i> ${currentSettings.address}`;
+            document.getElementById('viewTotalSeats').innerText = `${currentSettings.totalSeats} Seats`;
+            document.getElementById('viewHours').innerText = currentSettings.hours;
+            document.getElementById('viewPhone').innerText = currentSettings.phoneDisplay;
+            document.getElementById('viewWhatsapp').innerText = `+${currentSettings.whatsapp}`;
+            document.getElementById('viewEmail').innerText = currentSettings.email;
+
+            const shifts = currentSettings.shifts || [];
+            document.getElementById('viewShiftBadge').innerText = `${shifts.length} Shifts`;
+
+            const shiftsGrid = document.getElementById('viewShiftsGrid');
+            shiftsGrid.innerHTML = shifts.map((shift, idx) => `
+                <div class="p-3.5 sm:p-4 rounded-xl bg-themeSubtle border border-themeBorder flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                        <span class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-themeRed">Shift 0${idx + 1}</span>
+                        <h3 class="text-xs sm:text-sm font-bold text-themeBlue mt-0.5 truncate">${shift.name}</h3>
+                        <p class="text-[11px] sm:text-xs text-themeMuted font-medium mt-0.5">
+                            <i class="fa-regular fa-clock text-themeBlue mr-1"></i> ${shift.time}
+                        </p>
+                    </div>
+                    <div class="px-3 py-1.5 rounded-xl bg-themeWhite border border-themeBorder text-center shrink-0">
+                        <span class="font-heading text-sm sm:text-base font-extrabold text-themeBlue">₹${shift.fee}</span>
+                        <span class="block text-[8px] font-bold uppercase text-themeMuted">/month</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        window.toggleEditMode = function(isEditing) {
+            if (!currentSettings) return;
+            const viewSec = document.getElementById('viewProfileSection');
+            const editForm = document.getElementById('editProfileForm');
+            document.getElementById('saveSuccessToast').classList.add('hidden');
+
+            if (isEditing) {
+                document.getElementById('inputLibName').value = currentSettings.libraryName;
+                document.getElementById('inputTotalSeats').value = currentSettings.totalSeats;
+                document.getElementById('inputPhoneDisplay').value = currentSettings.phoneDisplay;
+                document.getElementById('inputWhatsapp').value = currentSettings.whatsapp;
+                document.getElementById('inputEmail').value = currentSettings.email;
+                document.getElementById('inputHours').value = currentSettings.hours;
+                document.getElementById('inputAddress').value = currentSettings.address;
+
+                editableShifts = JSON.parse(JSON.stringify(currentSettings.shifts || []));
+                renderShiftsEditor();
+
+                viewSec.classList.add('hidden');
+                editForm.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                editForm.classList.add('hidden');
+                viewSec.classList.remove('hidden');
+                loadAndRenderView();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        };
+
+        function renderShiftsEditor() {
+            const container = document.getElementById('shiftsEditorContainer');
+            container.innerHTML = '';
+
+            editableShifts.forEach((shift, index) => {
+                const row = document.createElement('div');
+                row.className = 'p-3.5 sm:p-4 rounded-xl bg-themeSubtle border border-themeBorder grid grid-cols-12 gap-2.5 sm:gap-3 items-end';
+
+                row.innerHTML = `
+                    <div class="col-span-12 sm:col-span-4">
+                        <label class="block text-[9px] sm:text-[10px] font-bold uppercase text-themeMuted mb-1">Shift Title</label>
+                        <input type="text" value="${shift.name}" onchange="updateShiftField(${index}, 'name', this.value)" required class="w-full px-3 py-2 rounded-lg border border-themeBorder bg-themeWhite text-xs font-bold text-themeBlue focus:outline-none focus:border-themeBlue">
+                    </div>
+                    <div class="col-span-7 sm:col-span-4">
+                        <label class="block text-[9px] sm:text-[10px] font-bold uppercase text-themeMuted mb-1">Timing Slot</label>
+                        <input type="text" value="${shift.time}" onchange="updateShiftField(${index}, 'time', this.value)" required class="w-full px-3 py-2 rounded-lg border border-themeBorder bg-themeWhite text-xs font-semibold text-themeText focus:outline-none focus:border-themeBlue">
+                    </div>
+                    <div class="col-span-3 sm:col-span-3">
+                        <label class="block text-[9px] sm:text-[10px] font-bold uppercase text-themeMuted mb-1">Fee (₹/mo)</label>
+                        <input type="number" min="0" value="${shift.fee ?? 300}" onchange="updateShiftField(${index}, 'fee', Number(this.value))" required class="w-full px-3 py-2 rounded-lg border border-themeBorder bg-themeWhite text-xs font-extrabold text-themeRed focus:outline-none focus:border-themeBlue">
+                    </div>
+                    <div class="col-span-2 sm:col-span-1 flex justify-end">
+                        <button type="button" onclick="removeShiftRow(${index})" title="Remove Shift" class="w-9 h-9 rounded-lg bg-red-50 text-themeRed hover:bg-themeRed hover:text-themeWhite transition flex items-center justify-center text-xs cursor-pointer ${editableShifts.length <= 1 ? 'opacity-40 pointer-events-none' : ''}">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </div>
+                `;
+                container.appendChild(row);
+            });
+        }
+
+        window.updateShiftField = function(index, field, value) {
+            editableShifts[index][field] = value;
+            if (field === 'name') {
+                editableShifts[index].shortName = value.split(' ')[0];
+            }
+        };
+
+        window.addNewShiftRow = function() {
+            editableShifts.push({
+                id: 'shift_' + Date.now(),
+                name: 'New Batch',
+                shortName: 'New',
+                time: '02:00 PM – 07:00 PM',
+                fee: 300,
+                durationText: '5 Hours'
+            });
+            renderShiftsEditor();
+        };
+
+        window.removeShiftRow = function(index) {
+            if (editableShifts.length <= 1) return;
+            editableShifts.splice(index, 1);
+            renderShiftsEditor();
+        };
+
+        document.getElementById('editProfileForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const saveBtn = document.getElementById('saveProfileBtn');
+            saveBtn.disabled = true;
+            saveBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Saving...</span>';
+
+            try {
+                const phoneDisplay = document.getElementById('inputPhoneDisplay').value.trim();
+                const phoneDigits = phoneDisplay.replace(/\D/g, '');
+                const phoneRaw = phoneDigits.length === 10 ? '91' + phoneDigits : phoneDigits;
+
+                const updatedSettings = {
+                    ...currentSettings,
+                    libraryName: document.getElementById('inputLibName').value.trim(),
+                    totalSeats: parseInt(document.getElementById('inputTotalSeats').value, 10) || 73,
+                    phoneDisplay: phoneDisplay,
+                    phoneRaw: phoneRaw || '919123456789',
+                    whatsapp: document.getElementById('inputWhatsapp').value.trim(),
+                    email: document.getElementById('inputEmail').value.trim(),
+                    hours: document.getElementById('inputHours').value.trim(),
+                    address: document.getElementById('inputAddress').value.trim(),
+                    shifts: editableShifts
+                };
+
+                await LibraryAPI.saveSettings(updatedSettings);
+                currentSettings = updatedSettings;
+                window.toggleEditMode(false);
+                document.getElementById('saveSuccessToast').classList.remove('hidden');
+            } catch (err) {
+                console.error(err);
+                alert("Error saving profile to Firebase. Please check your connection.");
+            } finally {
+                saveBtn.disabled = false;
+                saveBtn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i><span>Save Changes to Cloud</span>';
+            }
+        });
+
+        LibraryAPI.requireAuth(() => {
+            loadAndRenderView();
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en" class="overflow-x-hidden">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Add New Student | Vidyapati Library</title>
+    
+    <!-- Tailwind CSS Framework -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Master color variables -->
+    <style>
+        :root {
+            --bg-white: #ffffff;
+            --bg-subtle: #f8fafc;
+            --primary-blue: #0f2942;
+            --blue-hover: #1e3a5f;
+            --accent-red: #dc2626;
+            --red-hover: #b91c1c;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border-color: #e2e8f0;
+        }
+
+        html {
+            font-size: 13.5px;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+        @media (min-width: 640px) {
+            html {
+                font-size: 16px;
+            }
+        }
+
+        body {
+            max-width: 100%;
+            overflow-x: hidden;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-subtle);
+            color: var(--text-main);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .hero-bg {
+            background-color: var(--bg-subtle);
+            background-image: 
+                radial-gradient(circle at 12% 15%, rgba(15, 41, 66, 0.05) 0%, transparent 45%),
+                radial-gradient(circle at 88% 20%, rgba(220, 38, 38, 0.04) 0%, transparent 45%),
+                linear-gradient(to right, rgba(15, 41, 66, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(15, 41, 66, 0.03) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 26px 26px, 26px 26px;
+        }
+
+        .seat-btn {
+            transition: all 0.16s cubic-bezier(0.4, 0, 0.2, 1);
+            touch-action: manipulation;
+        }
+        .seat-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+        }
+        .seat-btn:active:not(:disabled) {
+            transform: scale(0.93);
+        }
+
+        @keyframes modalPop {
+            from { opacity: 0; transform: scale(0.96) translateY(8px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-animate {
+            animation: modalPop 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+    </style>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        themeWhite: 'var(--bg-white)',
+                        themeSubtle: 'var(--bg-subtle)',
+                        themeBlue: 'var(--primary-blue)',
+                        themeBlueHover: 'var(--blue-hover)',
+                        themeRed: 'var(--accent-red)',
+                        themeRedHover: 'var(--red-hover)',
+                        themeText: 'var(--text-main)',
+                        themeMuted: 'var(--text-muted)',
+                        themeBorder: 'var(--border-color)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased selection:bg-themeRed selection:text-themeWhite hero-bg">
+
+    <!-- Executive top header -->
+    <header class="sticky top-0 z-40 bg-themeWhite/95 backdrop-blur-lg border-b border-themeBorder shadow-xs">
+        <div class="max-w-4xl mx-auto px-3.5 sm:px-6 lg:px-8 h-13 py-2.5 sm:h-[68px] flex items-center justify-between gap-2">
+            
+            <div class="flex items-center gap-2.5 sm:gap-3 select-none min-w-0">
+                <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-themeRed text-themeWhite flex items-center justify-center text-xs sm:text-base shadow-sm shrink-0">
+                    <i class="fa-solid fa-user-plus"></i>
+                </div>
+                <div class="min-w-0">
+                    <span class="font-heading text-base sm:text-xl font-extrabold text-themeBlue tracking-tight block leading-none truncate">
+                        Add <span class="text-themeRed">Student</span>
+                    </span>
+                    <p class="text-[8px] sm:text-[10px] font-bold text-themeMuted tracking-widest uppercase mt-0.5 truncate">New Member Registration</p>
+                </div>
+            </div>
+
+            <a href="dashboard.html" class="inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg sm:rounded-xl bg-themeSubtle border border-themeBorder text-themeBlue text-xs font-extrabold hover:bg-themeBlue hover:text-themeWhite transition shrink-0">
+                <i class="fa-solid fa-arrow-left text-themeRed"></i>
+                <span>Dashboard</span>
+            </a>
+
+        </div>
+    </header>
+
+    <!-- Admission form workspace -->
+    <main class="flex-1 max-w-4xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-8">
+
+        <form id="addStudentForm" class="space-y-4 sm:space-y-6">
+
+            <!-- Section 1: student personal and academic details -->
+            <div class="bg-themeWhite rounded-2xl sm:rounded-3xl border border-themeBorder p-4 sm:p-6 shadow-sm space-y-4 relative overflow-hidden">
+                <div class="absolute top-0 inset-x-0 h-1 bg-themeBlue"></div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-themeBorder pb-3">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-themeBlue text-themeWhite font-heading font-extrabold text-xs flex items-center justify-center shrink-0">01</span>
+                        <div>
+                            <h2 class="font-heading text-sm sm:text-lg font-extrabold text-themeBlue leading-tight">Student Details</h2>
+                            <p class="text-[10px] sm:text-[11px] text-themeMuted font-medium">Basic contact &amp; verification info</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-1.5 bg-themeSubtle px-2.5 py-1.5 rounded-xl border border-themeBorder focus-within:border-themeBlue focus-within:bg-themeWhite transition">
+                        <label for="stuIdInput" class="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider text-themeMuted cursor-pointer">
+                            <i class="fa-solid fa-pen text-themeRed mr-1"></i>ID:
+                        </label>
+                        <input 
+                            type="text" 
+                            id="stuIdInput" 
+                            required 
+                            title="Click to edit Student ID manually"
+                            class="w-20 sm:w-24 bg-transparent text-xs font-extrabold text-themeBlue focus:outline-none uppercase"
+                        >
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                    <div>
+                        <label for="stuName" class="block text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-themeText mb-1">
+                            Full Name <span class="text-themeRed">*</span>
+                        </label>
+                        <input type="text" id="stuName" required placeholder="Enter student's full name" class="w-full px-3.5 py-2.5 rounded-xl border border-themeBorder bg-themeSubtle/40 focus:bg-themeWhite focus:outline-none focus:border-themeBlue text-xs sm:text-sm font-medium transition">
+                    </div>
+
+                    <div>
+                        <label for="stuPhone" class="block text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-themeText mb-1">
+                            Mobile Number (WhatsApp) <span class="text-themeRed">*</span>
+                        </label>
+                        <input type="tel" id="stuPhone" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" class="w-full px-3.5 py-2.5 rounded-xl border border-themeBorder bg-themeSubtle/40 focus:bg-themeWhite focus:outline-none focus:border-themeBlue text-xs sm:text-sm font-medium transition">
+                    </div>
+
+                    <div>
+                        <label for="stuFather" class="block text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-themeText mb-1">
+                            Father's / Guardian Name
+                        </label>
+                        <input type="text" id="stuFather" placeholder="Enter father's name" class="w-full px-3.5 py-2.5 rounded-xl border border-themeBorder bg-themeSubtle/40 focus:bg-themeWhite focus:outline-none focus:border-themeBlue text-xs sm:text-sm font-medium transition">
+                    </div>
+
+                    <div>
+                        <label for="stuExam" class="block text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-themeText mb-1">
+                            Exam / Course Preparation
+                        </label>
+                        <input type="text" id="stuExam" placeholder="e.g. BPSC, UPSC, SSC, Banking" class="w-full px-3.5 py-2.5 rounded-xl border border-themeBorder bg-themeSubtle/40 focus:bg-themeWhite focus:outline-none focus:border-themeBlue text-xs sm:text-sm font-medium transition">
+                    </div>
+
+                    <div>
+                        <label for="stuIdProof" class="block text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-themeText mb-1">
+                            ID Proof Type / Ref
+                        </label>
+                        <input type="text" id="stuIdProof" placeholder="e.g. Voter ID / College ID" class="w-full px-3.5 py-2.5 rounded-xl border border-themeBorder bg-themeSubtle/40 focus:bg-themeWhite focus:outline-none focus:border-themeBlue text-xs sm:text-sm font-medium transition">
+                    </div>
+
+                    <div>
+                        <label for="stuAddress" class="block text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-themeText mb-1">
+                            Address / Local Area
+                        </label>
+                        <input type="text" id="stuAddress" placeholder="e.g. Mahendru, Patna" class="w-full px-3.5 py-2.5 rounded-xl border border-themeBorder bg-themeSubtle/40 focus:bg-themeWhite focus:outline-none focus:border-themeBlue text-xs sm:text-sm font-medium transition">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2: visual seat and shift allocation -->
+            <div class="bg-themeWhite rounded-2xl sm:rounded-3xl border border-themeBorder p-4 sm:p-6 shadow-sm space-y-4 relative overflow-hidden">
+                <div class="absolute top-0 inset-x-0 h-1 bg-themeRed"></div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-themeBorder pb-3">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-themeRed text-themeWhite font-heading font-extrabold text-xs flex items-center justify-center shrink-0">02</span>
+                        <div>
+                            <h2 class="font-heading text-sm sm:text-lg font-extrabold text-themeBlue leading-tight">Seat &amp; Shift Allocation</h2>
+                            <p id="seatRangeSubtitle" class="text-[10px] sm:text-[11px] text-themeMuted font-medium">Choose shift &amp; tap an available seat</p>
+                        </div>
+                    </div>
+                    <span id="vacantCountHint" class="text-[10px] sm:text-xs font-extrabold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200">
+                        Loading seats...
+                    </span>
+                </div>
+
+                <!-- Shift selector and selected seat indicator -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                    <div>
+                        <label for="stuShift" class="block text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-themeText mb-1">
+                            Select Shift <span class="text-themeRed">*</span>
+                        </label>
+                        <select id="stuShift" required onchange="onShiftChange()" class="w-full px-3.5 py-2.5 rounded-xl border border-themeBorder bg-themeSubtle/40 focus:bg-themeWhite focus:outline-none focus:border-themeBlue text-xs sm:text-sm font-bold text-themeBlue transition">
+                            <!-- Populated dynamically from Firebase -->
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-themeText mb-1">
+                            Selected Seat <span class="text-themeRed">*</span>
+                        </label>
+                        <div id="selectedSeatDisplay" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-dashed border-themeBlue/35 bg-themeSubtle/50 text-xs sm:text-sm font-extrabold text-themeMuted flex items-center justify-between">
+                            <span>Tap any white seat below</span>
+                            <i class="fa-solid fa-chair text-themeBlue/50"></i>
+                        </div>
+                        <input type="hidden" id="stuSeatHidden" required>
+                    </div>
+                </div>
+
+                <!-- Visual seat map grid -->
+                <div class="p-3 sm:p-5 rounded-2xl bg-themeSubtle border border-themeBorder space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-themeBorder">
+                        <span id="seatMapHeaderTitle" class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-themeBlue">Click a Seat to Assign</span>
+                        <div class="flex items-center gap-3 text-[10px] sm:text-[11px] font-bold">
+                            <div class="flex items-center gap-1">
+                                <span class="w-3 h-3 rounded bg-themeWhite border-2 border-themeBlue inline-block"></span>
+                                <span>Vacant</span>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <span class="w-3 h-3 rounded bg-themeBlue inline-block"></span>
+                                <span class="text-themeBlue">Selected</span>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <span class="w-3 h-3 rounded bg-themeRed inline-block"></span>
+                                <span class="text-themeRed">Booked</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="visualSeatPickerGrid" class="space-y-2.5 sm:space-y-3"></div>
+
+                    <div id="seatPickError" class="hidden p-2.5 rounded-xl bg-red-50 border border-themeRed/30 text-themeRed text-xs font-bold text-center">
+                        <i class="fa-solid fa-circle-exclamation mr-1"></i> Please tap an available white seat from the floor map above.
+                    </div>
+                </div>
+
+                <!-- Flexible duration -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 pt-1">
+                    <div>
+                        <label for="stuJoinDate" class="block text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-themeText mb-1">
+                            Joining Date <span class="text-themeRed">*</span>
+                        </label>
+                        <input type="date" id="stuJoinDate" required onchange="calculateValidityDate()" class="w-full px-3.5 py-2.5 rounded-xl border border-themeBorder bg-themeSubtle/40 focus:bg-themeWhite focus:outline-none focus:border-themeBlue text-xs sm:text-sm font-semibold">
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-themeText mb-1">
+                            Membership Duration <span class="text-themeRed">*</span>
+                        </label>
+                        <div class="grid grid-cols-12 gap-2">
+                            <input 
+                                type="number" 
+                                id="stuDurationNum" 
+                                required 
+                                min="1" 
+                                max="365" 
+                                value="1" 
+                                oninput="calculateValidityDate()" 
+                                placeholder="Qty"
+                                class="col-span-5 px-3 py-2.5 rounded-xl border border-themeBorder bg-themeSubtle/40 focus:bg-themeWhite focus:outline-none focus:border-themeBlue text-xs sm:text-sm font-extrabold text-themeBlue text-center"
+                            >
+                            <select 
+                                id="stuDurationUnit" 
+                                onchange="calculateValidityDate()" 
+                                class="col-span-7 px-3 py-2.5 rounded-xl border border-themeBorder bg-themeSubtle/40 focus:bg-themeWhite focus:outline-none focus:border-themeBlue text-xs sm:text-sm font-bold text-themeText"
+                            >
+                                <option value="days">Days</option>
+                                <option value="months" selected>Months</option>
+                                <option value="years">Year(s)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Valid till date box -->
+                <div class="p-3 sm:p-4 rounded-2xl bg-red-50/90 border-2 border-themeRed flex flex-wrap items-center justify-between gap-2.5">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-8 h-8 rounded-xl bg-themeRed text-themeWhite flex items-center justify-center text-sm shrink-0">
+                            <i class="fa-regular fa-calendar-xmark"></i>
+                        </span>
+                        <div>
+                            <span class="block text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider text-themeRed">Expiry / Renewal Alert</span>
+                            <span class="text-xs sm:text-sm font-extrabold text-themeText">Membership Valid Till:</span>
+                        </div>
+                    </div>
+                    <input 
+                        type="date" 
+                        id="stuValidTill" 
+                        required 
+                        class="font-heading font-extrabold text-xs sm:text-base text-themeRed bg-themeWhite px-3 py-1.5 rounded-xl border-2 border-themeRed/40 focus:outline-none focus:border-themeRed"
+                    >
+                </div>
+            </div>
+
+            <!-- Section 3: fee and payment details -->
+            <div class="bg-themeWhite rounded-2xl sm:rounded-3xl border border-themeBorder p-4 sm:p-6 shadow-sm space-y-4 relative overflow-hidden">
+                <div class="absolute top-0 inset-x-0 h-1 bg-themeBlue"></div>
+
+                <div class="flex items-center justify-between gap-2 border-b border-themeBorder pb-3">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-themeBlue text-themeWhite font-heading font-extrabold text-xs flex items-center justify-center shrink-0">03</span>
+                        <div>
+                            <h2 class="font-heading text-sm sm:text-lg font-extrabold text-themeBlue leading-tight">Fee &amp; Payment Record</h2>
+                            <p class="text-[10px] sm:text-[11px] text-themeMuted font-medium">Auto-calculates dues &amp; payment status</p>
+                        </div>
+                    </div>
+                    <span id="feeStatusPreview" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] sm:text-xs font-extrabold uppercase">
+                        Paid
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                    <div>
+                        <label for="stuTotalFee" class="block text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-themeText mb-1">
+                            Total Fee (₹) <span class="text-themeRed">*</span>
+                        </label>
+                        <input type="number" id="stuTotalFee" required min="0" value="300" oninput="calculateDues()" class="w-full px-3 py-2.5 rounded-xl border border-themeBorder bg-themeSubtle/40 focus:bg-themeWhite focus:outline-none focus:border-themeBlue text-xs sm:text-sm font-extrabold text-themeText">
+                    </div>
+
+                    <div>
+                        <label for="stuPaidFee" class="block text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-themeText mb-1">
+                            Amount Paid (₹) <span class="text-themeRed">*</span>
+                        </label>
+                        <input type="number" id="stuPaidFee" required min="0" value="300" oninput="calculateDues()" class="w-full px-3 py-2.5 rounded-xl border border-themeBorder bg-themeSubtle/40 focus:bg-themeWhite focus:outline-none focus:border-themeBlue text-xs sm:text-sm font-extrabold text-emerald-700">
+                    </div>
+
+                    <div>
+                        <label for="stuDueAmount" class="block text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-themeText mb-1">
+                            Pending Dues (₹)
+                        </label>
+                        <input type="number" id="stuDueAmount" readonly value="0" class="w-full px-3 py-2.5 rounded-xl border border-themeBorder bg-themeSubtle text-xs sm:text-sm font-extrabold text-themeRed focus:outline-none">
+                    </div>
+
+                    <div>
+                        <label for="stuPayMode" class="block text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-themeText mb-1">
+                            Payment Mode
+                        </label>
+                        <select id="stuPayMode" class="w-full px-3 py-2.5 rounded-xl border border-themeBorder bg-themeSubtle/40 focus:bg-themeWhite focus:outline-none focus:border-themeBlue text-xs sm:text-sm font-bold text-themeText">
+                            <option value="Cash">Cash</option>
+                            <option value="UPI / QR">UPI / PhonePe / GPay</option>
+                            <option value="Bank Transfer">Bank Transfer</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submit action bar -->
+            <div class="flex flex-col-reverse sm:flex-row items-center justify-between gap-2.5 pt-1">
+                <a href="dashboard.html" class="w-full sm:w-auto text-center px-6 py-3 rounded-xl bg-themeWhite border border-themeBorder text-themeMuted hover:text-themeText text-xs font-extrabold transition">
+                    Cancel
+                </a>
+
+                <button id="submitStudentBtn" type="submit" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-themeRed text-themeWhite font-heading font-bold text-xs sm:text-sm hover:bg-themeRedHover shadow-lg shadow-themeRed/25 transition flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-user-check"></i>
+                    <span>Register Student &amp; Assign Seat</span>
+                    <i class="fa-solid fa-arrow-right text-xs"></i>
+                </button>
+            </div>
+
+        </form>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-themeBlue text-themeWhite border-t-4 border-themeRed py-4 sm:py-5 mt-6">
+        <div class="max-w-4xl mx-auto px-3.5 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-1.5 text-[11px] sm:text-xs text-slate-300">
+            <p class="select-none"><strong class="text-themeWhite">Vidyapati Library</strong> • Student Admission</p>
+            <p>&copy; 2026 Vidyapati Library, Mahendru, Patna</p>
+        </div>
+    </footer>
+
+    <!-- Admission success and WhatsApp receipt modal -->
+    <div id="successModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/70 backdrop-blur-xs p-3 sm:p-4">
+        <div class="bg-themeWhite w-full max-w-md rounded-2xl sm:rounded-3xl border border-themeBorder shadow-2xl overflow-hidden modal-animate">
+            
+            <div class="bg-themeBlue p-5 text-center text-themeWhite">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-500 text-themeWhite flex items-center justify-center text-xl mx-auto mb-2.5 shadow-md">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <h3 class="font-heading text-lg font-extrabold">Admission Confirmed!</h3>
+                <p class="text-[11px] text-slate-300 mt-0.5">Seat assigned &amp; saved to cloud database.</p>
+            </div>
+
+            <div id="receiptSummary" class="p-4 sm:p-6 space-y-3 text-xs"></div>
+
+            <div class="px-4 sm:px-6 pb-5 space-y-2.5">
+                <a id="sendReceiptWaBtn" href="#" target="_blank" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-themeWhite font-heading font-bold text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 shadow-sm">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span>Send Receipt on WhatsApp</span>
+                </a>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button type="button" onclick="resetForAnotherStudent()" class="py-2.5 rounded-xl bg-themeSubtle border border-themeBorder text-themeBlue font-extrabold text-xs hover:border-themeBlue transition cursor-pointer">
+                        + Add Another
+                    </button>
+                    <a href="dashboard.html" class="py-2.5 rounded-xl bg-themeBlue text-themeWhite font-extrabold text-xs text-center hover:bg-themeBlueHover transition">
+                        Go to Dashboard
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Firebase-Connected JavaScript Engine -->
+    <script type="module">
+        import { LibraryAPI } from "./firebase-api.js";
+
+        let cachedSettings = null;
+        let cachedStudents = [];
+        let chosenSeatCode = "";
+
+        function generateSeatCodes(total) {
+            const codes = [];
+            for (let n = 1; n <= total; n++) {
+                codes.push(String(n));
+            }
+            return codes;
+        }
+
+        function generateNextStudentId(students) {
+            let maxNum = 100;
+            students.forEach(s => {
+                const match = String(s.id).match(/\d+/);
+                if (match) {
+                    const num = parseInt(match[0], 10);
+                    if (num > maxNum) maxNum = num;
+                }
+            });
+            return `STU-${maxNum + 1}`;
+        }
+
+        async function initAddStudentPage() {
+            const [settings, students] = await Promise.all([
+                LibraryAPI.getSettings(),
+                LibraryAPI.getStudents()
+            ]);
+            cachedSettings = settings;
+            cachedStudents = students;
+
+            const totalSeats = Number(settings.totalSeats) || 73;
+            document.getElementById('seatRangeSubtitle').innerText = `Choose shift & tap an available seat (1–${totalSeats})`;
+            document.getElementById('seatMapHeaderTitle').innerText = `Click a Seat (1–${totalSeats}) to Assign`;
+
+            document.getElementById('stuIdInput').value = generateNextStudentId(students);
+
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('stuJoinDate').value = today;
+            window.calculateValidityDate();
+
+            const shiftSelect = document.getElementById('stuShift');
+            shiftSelect.innerHTML = settings.shifts.map(sh => 
+                `<option value="${sh.id}">${sh.name} (${sh.time}) — ₹${sh.fee}</option>`
+            ).join('');
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const preSeat = urlParams.get('seat');
+            const preShift = urlParams.get('shift');
+
+            if (preShift && settings.shifts.some(s => s.id === preShift)) {
+                shiftSelect.value = preShift;
+            }
+
+            syncDefaultFeeWithShift();
+            renderVisualSeatPicker(preSeat);
+        }
+
+        function syncDefaultFeeWithShift() {
+            if (!cachedSettings) return;
+            const shiftId = document.getElementById('stuShift').value;
+            const shiftObj = cachedSettings.shifts.find(sh => sh.id === shiftId);
+            const defaultFee = shiftObj ? Number(shiftObj.fee) : (shiftId === 'fullday' ? 600 : 300);
+            document.getElementById('stuTotalFee').value = defaultFee;
+            document.getElementById('stuPaidFee').value = defaultFee;
+            window.calculateDues();
+        }
+
+        window.onShiftChange = function() {
+            chosenSeatCode = "";
+            updateSelectedSeatUI();
+            syncDefaultFeeWithShift();
+            renderVisualSeatPicker();
+        };
+
+        function isSeatOccupiedInShift(seatCode, shiftId, students) {
+            const occupants = students.filter(s => String(s.seat) === String(seatCode));
+            if (occupants.length === 0) return false;
+            if (shiftId === 'fullday') return true;
+            if (occupants.some(o => o.shift === 'fullday')) return true;
+            if (occupants.some(o => o.shift === shiftId)) return true;
+            return false;
+        }
+
+        function renderVisualSeatPicker(preselectSeat = null) {
+            if (!cachedSettings) return;
+            const settings = cachedSettings;
+            const students = cachedStudents;
+            const chosenShift = document.getElementById('stuShift').value;
+            const gridContainer = document.getElementById('visualSeatPickerGrid');
+            const hintBadge = document.getElementById('vacantCountHint');
+
+            const allSeats = generateSeatCodes(Number(settings.totalSeats) || 73);
+            let vacantCount = 0;
+
+            allSeats.forEach(code => {
+                if (!isSeatOccupiedInShift(code, chosenShift, students)) vacantCount++;
+            });
+
+            hintBadge.innerText = `${vacantCount} Vacant Seats`;
+
+            if (preselectSeat && allSeats.includes(String(preselectSeat)) && !isSeatOccupiedInShift(String(preselectSeat), chosenShift, students)) {
+                chosenSeatCode = String(preselectSeat);
+                updateSelectedSeatUI();
+            }
+
+            gridContainer.innerHTML = '';
+
+            for (let i = 0; i < allSeats.length; i += 10) {
+                const rowChunk = allSeats.slice(i, i + 10);
+                const startNum = rowChunk[0];
+                const endNum = rowChunk[rowChunk.length - 1];
+
+                const rowBox = document.createElement('div');
+                rowBox.className = 'p-2.5 sm:p-1.5 rounded-xl bg-themeWhite/80 sm:bg-transparent border border-themeBorder/70 sm:border-0';
+
+                const mobileLabel = document.createElement('div');
+                mobileLabel.className = 'flex justify-between items-center mb-1.5 sm:hidden';
+                mobileLabel.innerHTML = `<span class="text-[10px] font-extrabold text-themeBlue uppercase">Seats ${startNum}–${endNum}</span>`;
+                rowBox.appendChild(mobileLabel);
+
+                const flexRow = document.createElement('div');
+                flexRow.className = 'flex items-center gap-3';
+
+                const deskLabel = document.createElement('span');
+                deskLabel.className = 'hidden sm:inline-block w-16 text-[11px] font-extrabold text-themeMuted';
+                deskLabel.innerText = `${startNum}–${endNum}`;
+                flexRow.appendChild(deskLabel);
+
+                const seatsRow = document.createElement('div');
+                seatsRow.className = 'flex-1 grid grid-cols-5 sm:grid-cols-11 gap-1.5 sm:gap-2 items-center';
+
+                rowChunk.forEach((seatCode, idx) => {
+                    if (idx === 5) {
+                        const aisle = document.createElement('div');
+                        aisle.className = 'hidden sm:flex items-center justify-center text-xs font-bold text-slate-300 select-none';
+                        aisle.innerHTML = '•';
+                        seatsRow.appendChild(aisle);
+                    }
+
+                    const occupied = isSeatOccupiedInShift(seatCode, chosenShift, students);
+                    const isSelected = chosenSeatCode === seatCode;
+
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+
+                    if (occupied) {
+                        btn.className = 'seat-btn h-9 sm:h-11 rounded-lg sm:rounded-xl bg-themeRed text-themeWhite font-bold text-[11px] sm:text-xs flex flex-col items-center justify-center cursor-not-allowed opacity-90';
+                        btn.innerHTML = `<i class="fa-solid fa-chair text-[8px] sm:text-[10px] mb-0.5 opacity-80"></i><span>${seatCode}</span>`;
+                        btn.title = `Seat ${seatCode} - Booked`;
+                        btn.disabled = true;
+                    } else if (isSelected) {
+                        btn.className = 'seat-btn h-9 sm:h-11 rounded-lg sm:rounded-xl bg-themeBlue text-themeWhite ring-2 ring-offset-1 ring-themeBlue font-extrabold text-[11px] sm:text-xs flex flex-col items-center justify-center cursor-pointer shadow-md';
+                        btn.innerHTML = `<i class="fa-solid fa-check text-[8px] sm:text-[10px] mb-0.5 text-amber-300"></i><span>${seatCode}</span>`;
+                        btn.onclick = () => selectVisualSeat(seatCode);
+                    } else {
+                        btn.className = 'seat-btn h-9 sm:h-11 rounded-lg sm:rounded-xl bg-themeWhite border-2 border-themeBlue/35 hover:border-themeBlue text-themeBlue font-bold text-[11px] sm:text-xs flex flex-col items-center justify-center cursor-pointer';
+                        btn.innerHTML = `<i class="fa-solid fa-chair text-[8px] sm:text-[10px] mb-0.5 text-themeBlue/65"></i><span>${seatCode}</span>`;
+                        btn.onclick = () => selectVisualSeat(seatCode);
+                    }
+
+                    seatsRow.appendChild(btn);
+                });
+
+                flexRow.appendChild(seatsRow);
+                rowBox.appendChild(flexRow);
+                gridContainer.appendChild(rowBox);
+            }
+        }
+
+        function selectVisualSeat(seatCode) {
+            document.getElementById('seatPickError').classList.add('hidden');
+            chosenSeatCode = (chosenSeatCode === seatCode) ? "" : seatCode;
+            updateSelectedSeatUI();
+            renderVisualSeatPicker();
+        }
+
+        function updateSelectedSeatUI() {
+            const displayBox = document.getElementById('selectedSeatDisplay');
+            const hiddenInput = document.getElementById('stuSeatHidden');
+            hiddenInput.value = chosenSeatCode;
+
+            if (chosenSeatCode) {
+                displayBox.className = 'w-full px-3.5 py-2.5 rounded-xl border-2 border-themeBlue bg-themeBlue text-themeWhite text-xs sm:text-sm font-extrabold flex items-center justify-between shadow-xs';
+                displayBox.innerHTML = `<span>Seat ${chosenSeatCode} Selected</span><i class="fa-solid fa-circle-check text-amber-300"></i>`;
+            } else {
+                displayBox.className = 'w-full px-3.5 py-2.5 rounded-xl border-2 border-dashed border-themeBlue/35 bg-themeSubtle/50 text-xs sm:text-sm font-extrabold text-themeMuted flex items-center justify-between';
+                displayBox.innerHTML = `<span>Tap any white seat below</span><i class="fa-solid fa-chair text-themeBlue/50"></i>`;
+            }
+        }
+
+        window.calculateValidityDate = function() {
+            const joinVal = document.getElementById('stuJoinDate').value;
+            const qty = parseInt(document.getElementById('stuDurationNum').value, 10) || 1;
+            const unit = document.getElementById('stuDurationUnit').value;
+            if (!joinVal) return;
+
+            const dateObj = new Date(joinVal);
+            if (unit === 'days') dateObj.setDate(dateObj.getDate() + qty);
+            else if (unit === 'months') dateObj.setMonth(dateObj.getMonth() + qty);
+            else if (unit === 'years') dateObj.setFullYear(dateObj.getFullYear() + qty);
+
+            document.getElementById('stuValidTill').value = dateObj.toISOString().split('T')[0];
+        };
+
+        window.calculateDues = function() {
+            const total = parseFloat(document.getElementById('stuTotalFee').value) || 0;
+            const paid = parseFloat(document.getElementById('stuPaidFee').value) || 0;
+            const due = Math.max(0, total - paid);
+
+            document.getElementById('stuDueAmount').value = due;
+
+            const badge = document.getElementById('feeStatusPreview');
+            if (due === 0) {
+                badge.className = 'px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] sm:text-xs font-extrabold uppercase';
+                badge.innerText = 'Paid';
+            } else {
+                badge.className = 'px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 border border-amber-200 text-[10px] sm:text-xs font-extrabold uppercase';
+                badge.innerText = `Dues: ₹${due}`;
+            }
+        };
+
+        document.getElementById('addStudentForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            if (!chosenSeatCode) {
+                const err = document.getElementById('seatPickError');
+                err.classList.remove('hidden');
+                err.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+
+            const submitBtn = document.getElementById('submitStudentBtn');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Saving to Cloud...</span>';
+
+            try {
+                const settings = cachedSettings;
+                const customId = document.getElementById('stuIdInput').value.trim().toUpperCase() || generateNextStudentId(cachedStudents);
+                const name = document.getElementById('stuName').value.trim();
+                const phone = document.getElementById('stuPhone').value.trim();
+                const father = document.getElementById('stuFather').value.trim();
+                const exam = document.getElementById('stuExam').value.trim();
+                const idProof = document.getElementById('stuIdProof').value.trim();
+                const address = document.getElementById('stuAddress').value.trim();
+                const shiftId = document.getElementById('stuShift').value;
+                const joinDate = document.getElementById('stuJoinDate').value;
+                const validTill = document.getElementById('stuValidTill').value;
+                const totalFee = parseFloat(document.getElementById('stuTotalFee').value) || 0;
+                const paidFee = parseFloat(document.getElementById('stuPaidFee').value) || 0;
+                const dueAmount = Math.max(0, totalFee - paidFee);
+                const payMode = document.getElementById('stuPayMode').value;
+                const feeStatus = dueAmount > 0 ? 'dues' : 'paid';
+
+                const newStudent = {
+                    id: customId,
+                    name,
+                    phone,
+                    father,
+                    exam,
+                    idProof,
+                    address,
+                    seat: chosenSeatCode,
+                    shift: shiftId,
+                    joinDate,
+                    validTill,
+                    totalFee,
+                    paidFee,
+                    dueAmount,
+                    feeStatus,
+                    payMode
+                };
+
+                await LibraryAPI.addStudent(newStudent);
+                cachedStudents.push(newStudent);
+
+                const shiftObj = settings.shifts.find(s => s.id === shiftId);
+                const shiftLabel = shiftObj ? `${shiftObj.name} (${shiftObj.time})` : shiftId;
+
+                document.getElementById('receiptSummary').innerHTML = `
+                    <div class="p-3.5 sm:p-4 rounded-2xl bg-themeSubtle border border-themeBorder space-y-2">
+                        <div class="flex justify-between"><span class="text-themeMuted">Student ID:</span><strong class="text-themeBlue">${customId}</strong></div>
+                        <div class="flex justify-between"><span class="text-themeMuted">Name:</span><strong class="text-themeText">${name}</strong></div>
+                        <div class="flex justify-between"><span class="text-themeMuted">Assigned Seat:</span><strong class="text-themeRed">Seat ${chosenSeatCode}</strong></div>
+                        <div class="flex justify-between"><span class="text-themeMuted">Shift:</span><strong class="text-themeText">${shiftObj ? shiftObj.name : shiftId}</strong></div>
+                        <div class="flex justify-between"><span class="text-themeMuted">Valid Till:</span><strong class="text-themeRed">${validTill}</strong></div>
+                        <div class="flex justify-between pt-2 border-t border-themeBorder">
+                            <span class="text-themeMuted">Paid / Dues:</span>
+                            <strong><span class="text-emerald-600">₹${paidFee}</span> / <span class="text-themeRed">₹${dueAmount}</span></strong>
+                        </div>
+                    </div>
+                `;
+
+                const waText = encodeURIComponent(
+`Welcome to *${settings.libraryName}*!
+Your seat admission is confirmed.
+
+*Student ID:* ${customId}
+*Name:* ${name}
+*Seat No:* ${chosenSeatCode}
+*Shift:* ${shiftLabel}
+*Valid Till:* ${validTill}
+*Fee Paid:* ₹${paidFee} | *Pending Dues:* ₹${dueAmount}
+
+Thank you for joining!`
+                );
+                document.getElementById('sendReceiptWaBtn').href = `https://wa.me/91${phone}?text=${waText}`;
+
+                document.body.classList.add('overflow-hidden');
+                const modal = document.getElementById('successModal');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            } catch (err) {
+                console.error(err);
+                alert("Error saving student to Firebase. Please check your internet or login status.");
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fa-solid fa-user-check"></i><span>Register Student &amp; Assign Seat</span><i class="fa-solid fa-arrow-right text-xs"></i>';
+            }
+        });
+
+        window.resetForAnotherStudent = function() {
+            document.body.classList.remove('overflow-hidden');
+            document.getElementById('successModal').classList.add('hidden');
+            document.getElementById('successModal').classList.remove('flex');
+            document.getElementById('addStudentForm').reset();
+            chosenSeatCode = "";
+            updateSelectedSeatUI();
+            initAddStudentPage();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        LibraryAPI.requireAuth(() => {
+            initAddStudentPage();
+        });
+    </script>
+
+</body>
+</html>

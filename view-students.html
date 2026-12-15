@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en" class="overflow-x-hidden">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>All Students Directory | Vidyapati Library</title>
+    
+    <!-- Tailwind CSS Framework -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Master color variables -->
+    <style>
+        :root {
+            --bg-white: #ffffff;
+            --bg-subtle: #f8fafc;
+            --primary-blue: #0f2942;
+            --blue-hover: #1e3a5f;
+            --accent-red: #dc2626;
+            --red-hover: #b91c1c;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border-color: #e2e8f0;
+            --partial-amber: #f59e0b;
+        }
+
+        html {
+            font-size: 13.5px;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+        @media (min-width: 640px) {
+            html {
+                font-size: 16px;
+            }
+        }
+
+        body {
+            max-width: 100%;
+            overflow-x: hidden;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-subtle);
+            color: var(--text-main);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .hero-bg {
+            background-color: var(--bg-subtle);
+            background-image: 
+                radial-gradient(circle at 12% 15%, rgba(15, 41, 66, 0.05) 0%, transparent 45%),
+                radial-gradient(circle at 88% 20%, rgba(220, 38, 38, 0.04) 0%, transparent 45%),
+                linear-gradient(to right, rgba(15, 41, 66, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(15, 41, 66, 0.03) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 26px 26px, 26px 26px;
+        }
+
+        @keyframes pulseBlink {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.35; transform: scale(0.97); }
+        }
+        .id-blink {
+            animation: pulseBlink 1.15s infinite ease-in-out;
+        }
+
+        @keyframes modalPop {
+            from { opacity: 0; transform: scale(0.96) translateY(8px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-animate {
+            animation: modalPop 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+    </style>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        themeWhite: 'var(--bg-white)',
+                        themeSubtle: 'var(--bg-subtle)',
+                        themeBlue: 'var(--primary-blue)',
+                        themeBlueHover: 'var(--blue-hover)',
+                        themeRed: 'var(--accent-red)',
+                        themeRedHover: 'var(--red-hover)',
+                        themeText: 'var(--text-main)',
+                        themeMuted: 'var(--text-muted)',
+                        themeBorder: 'var(--border-color)',
+                        themeAmber: 'var(--partial-amber)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased selection:bg-themeRed selection:text-themeWhite hero-bg">
+
+    <!-- Compact executive top header -->
+    <header class="sticky top-0 z-40 bg-themeWhite/95 backdrop-blur-lg border-b border-themeBorder shadow-xs">
+        <div class="max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8 h-13 py-2.5 sm:h-[68px] flex items-center justify-between gap-2">
+            
+            <div class="flex items-center gap-2.5 sm:gap-3 select-none min-w-0">
+                <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-themeBlue text-themeWhite flex items-center justify-center text-xs sm:text-base shadow-sm relative overflow-hidden shrink-0">
+                    <i class="fa-solid fa-users-viewfinder"></i>
+                    <span class="absolute bottom-0 inset-x-0 h-1 bg-themeRed"></span>
+                </div>
+                <div class="min-w-0">
+                    <span class="font-heading text-base sm:text-xl font-extrabold text-themeBlue tracking-tight block leading-none truncate">
+                        Student <span class="text-themeRed">Directory</span>
+                    </span>
+                    <p class="text-[8px] sm:text-[10px] font-bold text-themeMuted tracking-widest uppercase mt-0.5 truncate">Members &amp; Fee Records</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+                <a href="add-student.html" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-lg sm:rounded-xl bg-themeRed text-themeWhite text-xs font-extrabold hover:bg-themeRedHover shadow-2xs transition">
+                    <i class="fa-solid fa-user-plus"></i>
+                    <span>Add</span>
+                </a>
+                <a href="dashboard.html" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-lg sm:rounded-xl bg-themeSubtle border border-themeBorder text-themeBlue text-xs font-extrabold hover:bg-themeBlue hover:text-themeWhite transition shadow-2xs">
+                    <i class="fa-solid fa-arrow-left text-themeRed"></i>
+                    <span class="hidden sm:inline">Dashboard</span>
+                </a>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- Main directory workspace -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-8 space-y-3.5 sm:space-y-5">
+
+        <!-- Top filter tabs and search controls -->
+        <div class="bg-themeWhite rounded-2xl sm:rounded-3xl border border-themeBorder p-3 sm:p-5 shadow-sm space-y-3 sm:space-y-4">
+            
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5" id="statusFilterTabs">
+                <button type="button" onclick="setStatusFilter('all', this)" class="status-tab p-2 sm:p-3 rounded-xl border-2 border-themeBlue bg-themeBlue text-themeWhite text-left transition cursor-pointer">
+                    <span class="block text-[9px] sm:text-[10px] font-extrabold uppercase opacity-80">Total Active</span>
+                    <span id="countAll" class="font-heading text-base sm:text-xl font-extrabold">0</span>
+                </button>
+
+                <button type="button" onclick="setStatusFilter('paid', this)" class="status-tab p-2 sm:p-3 rounded-xl border border-themeBorder bg-themeSubtle text-themeText hover:border-emerald-500 text-left transition cursor-pointer">
+                    <span class="block text-[9px] sm:text-[10px] font-extrabold uppercase text-emerald-700">Paid &amp; Active</span>
+                    <span id="countPaid" class="font-heading text-base sm:text-xl font-extrabold text-emerald-700">0</span>
+                </button>
+
+                <button type="button" onclick="setStatusFilter('dues', this)" class="status-tab p-2 sm:p-3 rounded-xl border border-themeBorder bg-themeSubtle text-themeText hover:border-themeAmber text-left transition cursor-pointer">
+                    <span class="block text-[9px] sm:text-[10px] font-extrabold uppercase text-amber-700">Dues Pending</span>
+                    <span id="countDues" class="font-heading text-base sm:text-xl font-extrabold text-amber-600">0</span>
+                </button>
+
+                <button type="button" onclick="setStatusFilter('overdue', this)" class="status-tab p-2 sm:p-3 rounded-xl border border-themeBorder bg-themeSubtle text-themeText hover:border-themeRed text-left transition cursor-pointer">
+                    <span class="block text-[9px] sm:text-[10px] font-extrabold uppercase text-themeRed">Fee Overdue</span>
+                    <span id="countOverdue" class="font-heading text-base sm:text-xl font-extrabold text-themeRed">0</span>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-3">
+                <div class="sm:col-span-8 relative">
+                    <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-themeMuted text-xs sm:text-sm">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </span>
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        oninput="renderStudentsList()" 
+                        placeholder="Search Name, Seat, Mobile, or ID..." 
+                        class="w-full pl-8 sm:pl-9 pr-3 py-2 sm:py-2.5 rounded-xl border border-themeBorder bg-themeSubtle/50 focus:bg-themeWhite focus:outline-none focus:border-themeBlue text-xs sm:text-sm font-medium"
+                    >
+                </div>
+
+                <div class="sm:col-span-4">
+                    <select id="shiftFilterSelect" onchange="renderStudentsList()" class="w-full px-3 py-2 sm:py-2.5 rounded-xl border border-themeBorder bg-themeSubtle/50 focus:bg-themeWhite focus:outline-none focus:border-themeBlue text-xs sm:text-sm font-bold text-themeBlue">
+                        <option value="all">All Shifts</option>
+                    </select>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+            <span id="showingCountLabel" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-themeBlue text-themeWhite text-[11px] sm:text-xs font-extrabold tracking-wide shadow-2xs">
+                <i class="fa-solid fa-users text-amber-300 text-[10px]"></i>
+                <span>Loading Students...</span>
+            </span>
+            <span class="text-[10px] sm:text-[11px] font-medium text-themeMuted">
+                5-day grace period after expiry before seat auto-release
+            </span>
+        </div>
+
+        <!-- Students list grid -->
+        <div id="studentsGridContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4"></div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-themeBlue text-themeWhite border-t-4 border-themeRed py-4 sm:py-5 mt-6">
+        <div class="max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-1.5 text-[11px] sm:text-xs text-slate-300 text-center sm:text-left">
+            <p class="select-none"><strong class="text-themeWhite">Vidyapati Library</strong> • Student Records</p>
+            <p>&copy; 2026 Vidyapati Library, Mahendru, Patna</p>
+        </div>
+    </footer>
+
+    <!-- Full color-themed student profile modal -->
+    <div id="studentDetailModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/75 backdrop-blur-xs p-2.5 sm:p-5">
+        <div id="detailModalContainer" class="bg-themeWhite w-full max-w-xl rounded-2xl sm:rounded-3xl border-2 border-emerald-500 shadow-2xl overflow-hidden modal-animate my-auto max-h-[92vh] flex flex-col">
+            
+            <div id="detailModalHeader" class="px-4 sm:px-6 py-3.5 sm:py-5 bg-emerald-600 text-themeWhite flex items-center justify-between gap-2 shrink-0">
+                <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                    <div id="detailSeatBox" class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-white/20 flex flex-col items-center justify-center font-heading font-extrabold shrink-0">
+                        <span class="text-[7px] sm:text-[9px] uppercase opacity-90">Seat</span>
+                        <span id="detailSeatText" class="text-xs sm:text-base leading-none">1</span>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <span id="detailIdBadge" class="px-1.5 sm:px-2 py-0.5 rounded bg-black/25 text-[9px] sm:text-[10px] font-extrabold uppercase">STU-101</span>
+                            <span id="detailStatusBadge" class="px-1.5 sm:px-2 py-0.5 rounded bg-white text-emerald-700 text-[9px] sm:text-[10px] font-extrabold uppercase">PAID</span>
+                            <span id="detailDaysBadge" class="hidden px-1.5 sm:px-2 py-0.5 rounded bg-black/30 text-amber-200 text-[9px] sm:text-[10px] font-extrabold uppercase"></span>
+                        </div>
+                        <h2 id="detailNameText" class="font-heading text-base sm:text-xl font-extrabold mt-0.5 sm:mt-1 truncate">Student Name</h2>
+                    </div>
+                </div>
+                <button type="button" onclick="closeStudentModal()" class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-white/20 hover:bg-white/30 text-themeWhite flex items-center justify-center text-sm sm:text-base shrink-0 cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div id="detailModalBody" class="p-3.5 sm:p-6 overflow-y-auto space-y-3.5 sm:space-y-4 text-xs"></div>
+
+            <div id="detailModalFooter" class="px-4 sm:px-6 py-3 sm:py-4 border-t flex flex-wrap items-center justify-between gap-2 shrink-0"></div>
+
+        </div>
+    </div>
+
+    <!-- Firebase-Connected Directory Engine -->
+    <script type="module">
+        import { LibraryAPI } from "./firebase-api.js";
+
+        const GRACE_PERIOD_DAYS = 5;
+        let cachedSettings = null;
+        let cachedStudents = [];
+        let currentStatusFilter = 'all';
+        let activeModalStudentId = null;
+
+        function getDaysPastDate(dateStr) {
+            if (!dateStr) return 0;
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            const target = new Date(dateStr + 'T00:00:00');
+            if (isNaN(target.getTime())) return 0;
+            const diffMs = today - target;
+            return Math.floor(diffMs / (1000 * 60 * 60 * 24));
+        }
+
+        async function syncOverdueAndGracePeriod(students) {
+            const updates = [];
+            students.forEach(stu => {
+                const daysOverdue = getDaysPastDate(stu.validTill);
+                if (daysOverdue > 0) {
+                    const patch = {};
+                    if (stu.feeStatus !== 'overdue') {
+                        stu.feeStatus = 'overdue';
+                        patch.feeStatus = 'overdue';
+                        if (!stu.dueAmount || Number(stu.dueAmount) === 0) {
+                            stu.dueAmount = Number(stu.totalFee) || 300;
+                            patch.dueAmount = stu.dueAmount;
+                        }
+                    }
+                    if (daysOverdue > GRACE_PERIOD_DAYS && stu.seat) {
+                        stu.previousSeat = String(stu.seat);
+                        stu.seat = "";
+                        patch.previousSeat = stu.previousSeat;
+                        patch.seat = "";
+                    }
+                    if (Object.keys(patch).length > 0) {
+                        updates.push(LibraryAPI.updateStudent(stu.id, patch));
+                    }
+                }
+            });
+            if (updates.length > 0) {
+                await Promise.all(updates);
+            }
+            return students;
+        }
+
+        function generateSeatCodes(total) {
+            const codes = [];
+            for (let n = 1; n <= total; n++) {
+                codes.push(String(n));
+            }
+            return codes;
+        }
+
+        function isSeatOccupiedInShift(seatCode, shiftId, students, excludeStudentId = null) {
+            const occupants = students.filter(s => String(s.seat) === String(seatCode) && s.id !== excludeStudentId);
+            if (occupants.length === 0) return false;
+            if (shiftId === 'fullday') return true;
+            if (occupants.some(o => o.shift === 'fullday')) return true;
+            if (occupants.some(o => o.shift === shiftId)) return true;
+            return false;
+        }
+
+        function getVacantSeatsForShift(shiftId, students, totalSeats, excludeStudentId = null) {
+            const allSeats = generateSeatCodes(totalSeats);
+            return allSeats.filter(code => !isSeatOccupiedInShift(code, shiftId, students, excludeStudentId));
+        }
+
+        async function initDirectoryPage() {
+            const [settings, rawStudents] = await Promise.all([
+                LibraryAPI.getSettings(),
+                LibraryAPI.getStudents()
+            ]);
+            cachedSettings = settings;
+            cachedStudents = await syncOverdueAndGracePeriod(rawStudents);
+
+            const shiftSelect = document.getElementById('shiftFilterSelect');
+            shiftSelect.innerHTML = '<option value="all">All Shifts</option>';
+            settings.shifts.forEach(sh => {
+                const opt = document.createElement('option');
+                opt.value = sh.id;
+                opt.innerText = `${sh.name} (${sh.time})`;
+                shiftSelect.appendChild(opt);
+            });
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const urlFilter = urlParams.get('filter');
+            if (urlFilter && ['paid', 'dues', 'overdue'].includes(urlFilter)) {
+                const targetBtn = document.querySelectorAll('.status-tab')[
+                    urlFilter === 'paid' ? 1 : (urlFilter === 'dues' ? 2 : 3)
+                ];
+                if (targetBtn) window.setStatusFilter(urlFilter, targetBtn);
+                else window.renderStudentsList();
+            } else {
+                window.renderStudentsList();
+            }
+        }
+
+        window.setStatusFilter = function(status, btnElement) {
+            currentStatusFilter = status;
+
+            document.querySelectorAll('.status-tab').forEach(btn => {
+                btn.className = 'status-tab p-2 sm:p-3 rounded-xl border border-themeBorder bg-themeSubtle text-themeText hover:border-themeBlue text-left transition cursor-pointer';
+            });
+
+            if (status === 'all') {
+                btnElement.className = 'status-tab p-2 sm:p-3 rounded-xl border-2 border-themeBlue bg-themeBlue text-themeWhite text-left transition cursor-pointer shadow-xs';
+            } else if (status === 'paid') {
+                btnElement.className = 'status-tab p-2 sm:p-3 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-emerald-900 text-left transition cursor-pointer shadow-xs';
+            } else if (status === 'dues') {
+                btnElement.className = 'status-tab p-2 sm:p-3 rounded-xl border-2 border-themeAmber bg-amber-50 text-amber-900 text-left transition cursor-pointer shadow-xs';
+            } else if (status === 'overdue') {
+                btnElement.className = 'status-tab p-2 sm:p-3 rounded-xl border-2 border-themeRed bg-red-50 text-themeRed text-left transition cursor-pointer shadow-xs';
+            }
+
+            window.renderStudentsList();
+        };
+
+        window.renderStudentsList = function() {
+            if (!cachedSettings) return;
+            const students = cachedStudents;
+            const settings = cachedSettings;
+            const searchQuery = document.getElementById('searchInput').value.trim().toLowerCase();
+            const shiftFilter = document.getElementById('shiftFilterSelect').value;
+
+            document.getElementById('countAll').innerText = students.length;
+            document.getElementById('countPaid').innerText = students.filter(s => s.feeStatus === 'paid').length;
+            document.getElementById('countDues').innerText = students.filter(s => s.feeStatus === 'dues').length;
+            document.getElementById('countOverdue').innerText = students.filter(s => s.feeStatus === 'overdue').length;
+
+            const filtered = students.filter(stu => {
+                const matchesStatus = currentStatusFilter === 'all' || stu.feeStatus === currentStatusFilter;
+                const matchesShift = shiftFilter === 'all' || stu.shift === shiftFilter;
+                const matchesSearch = !searchQuery || 
+                    (stu.name && stu.name.toLowerCase().includes(searchQuery)) ||
+                    (stu.seat && String(stu.seat).toLowerCase().includes(searchQuery)) ||
+                    (stu.phone && stu.phone.includes(searchQuery)) ||
+                    (stu.id && stu.id.toLowerCase().includes(searchQuery));
+                return matchesStatus && matchesShift && matchesSearch;
+            });
+
+            document.getElementById('showingCountLabel').innerHTML = `<i class="fa-solid fa-users text-amber-300 text-[10px]"></i><span>Showing ${filtered.length} Student${filtered.length === 1 ? '' : 's'}</span>`;
+
+            const grid = document.getElementById('studentsGridContainer');
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="md:col-span-2 bg-themeWhite rounded-2xl border border-themeBorder p-8 text-center space-y-1.5">
+                        <i class="fa-solid fa-user-slash text-2xl text-themeMuted/40"></i>
+                        <h3 class="font-heading text-sm sm:text-base font-bold text-themeText">No Students Found</h3>
+                        <p class="text-xs text-themeMuted">Try clearing your search, switching tabs, or add your first student.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(stu => {
+                const shiftObj = settings.shifts.find(sh => sh.id === stu.shift);
+                const shiftName = shiftObj ? shiftObj.name : stu.shift;
+                const daysOverdue = getDaysPastDate(stu.validTill);
+                const seatReleased = !stu.seat;
+
+                let borderAccent = 'border-l-4 border-l-emerald-500';
+                let seatBadgeClass = 'bg-emerald-600 text-themeWhite';
+                let statusBadgeHtml = `<span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-[9px] sm:text-[10px] font-extrabold uppercase">PAID</span>`;
+                let idBadgeClass = 'text-themeMuted';
+
+                if (stu.feeStatus === 'overdue') {
+                    borderAccent = 'border-l-4 border-l-themeRed bg-red-50/25';
+                    seatBadgeClass = seatReleased ? 'bg-slate-400 text-themeWhite' : 'bg-themeRed text-themeWhite';
+                    statusBadgeHtml = `<span class="px-2 py-0.5 rounded-md bg-themeRed text-themeWhite text-[9px] sm:text-[10px] font-extrabold uppercase">OVERDUE • ${daysOverdue}d</span>`;
+                    idBadgeClass = 'id-blink px-1.5 py-0.5 rounded bg-themeRed text-themeWhite';
+                } else if (stu.feeStatus === 'dues') {
+                    borderAccent = 'border-l-4 border-l-themeAmber bg-amber-50/25';
+                    seatBadgeClass = 'bg-amber-500 text-themeWhite';
+                    statusBadgeHtml = `<span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 border border-amber-300 text-[9px] sm:text-[10px] font-extrabold uppercase">DUES • ₹${stu.dueAmount}</span>`;
+                    idBadgeClass = 'id-blink px-1.5 py-0.5 rounded bg-amber-500 text-themeWhite';
+                }
+
+                return `
+                    <div onclick="openStudentDetailModal('${stu.id}', 'profile')" class="bg-themeWhite rounded-2xl border border-themeBorder ${borderAccent} p-3 sm:p-4 shadow-2xs hover:shadow-md hover:border-themeBlue/40 transition cursor-pointer flex items-center justify-between gap-2.5 sm:gap-4">
+                        <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl ${seatBadgeClass} flex flex-col items-center justify-center shrink-0 shadow-2xs">
+                                <span class="text-[7px] sm:text-[8px] font-bold uppercase opacity-85">${seatReleased ? 'Free' : 'Seat'}</span>
+                                <span class="font-heading text-xs sm:text-sm font-extrabold leading-tight">${seatReleased ? '--' : stu.seat}</span>
+                            </div>
+
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="text-[9px] sm:text-[10px] font-extrabold ${idBadgeClass}">${stu.id}</span>
+                                    ${seatReleased ? `<span class="px-1.5 py-0.5 rounded bg-slate-200 text-slate-700 text-[8px] sm:text-[9px] font-extrabold uppercase">Seat Released</span>` : ''}
+                                </div>
+                                <h3 class="font-heading text-xs sm:text-base font-extrabold text-themeText truncate mt-0.5">${stu.name}</h3>
+                                <p class="text-[10px] sm:text-xs text-themeMuted truncate mt-0.5">
+                                    <i class="fa-solid fa-phone text-[8px] sm:text-[9px] mr-1"></i>${stu.phone} • <span class="font-semibold text-themeBlue">${shiftName}</span>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="text-right shrink-0 space-y-1">
+                            ${statusBadgeHtml}
+                            <p class="text-[9px] sm:text-[11px] font-bold ${stu.feeStatus === 'overdue' ? 'text-themeRed' : 'text-themeMuted'}">
+                                Valid: ${stu.validTill || 'N/A'}
+                            </p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        };
+
+        function getStatusThemePalette(feeStatus) {
+            if (feeStatus === 'overdue') {
+                return {
+                    modalBorder: 'border-2 border-themeRed',
+                    headerBg: 'bg-themeRed text-themeWhite',
+                    badgeClass: 'bg-white text-themeRed',
+                    badgeText: 'OVERDUE',
+                    bodyBg: 'bg-red-50/45',
+                    cardBg: 'bg-white border-red-200',
+                    headingText: 'text-themeRed',
+                    footerBg: 'bg-red-50 border-red-200'
+                };
+            } else if (feeStatus === 'dues') {
+                return {
+                    modalBorder: 'border-2 border-amber-500',
+                    headerBg: 'bg-amber-500 text-themeWhite',
+                    badgeClass: 'bg-white text-amber-800',
+                    badgeText: 'DUES PENDING',
+                    bodyBg: 'bg-amber-50/45',
+                    cardBg: 'bg-white border-amber-200',
+                    headingText: 'text-amber-800',
+                    footerBg: 'bg-amber-50 border-amber-200'
+                };
+            } else {
+                return {
+                    modalBorder: 'border-2 border-emerald-600',
+                    headerBg: 'bg-emerald-600 text-themeWhite',
+                    badgeClass: 'bg-white text-emerald-700',
+                    badgeText: 'PAID • ACTIVE',
+                    bodyBg: 'bg-emerald-50/45',
+                    cardBg: 'bg-white border-emerald-200',
+                    headingText: 'text-emerald-800',
+                    footerBg: 'bg-emerald-50 border-emerald-200'
+                };
+            }
+        }
+
+        window.openStudentDetailModal = function(studentId, mode = 'profile') {
+            activeModalStudentId = studentId;
+            document.body.classList.add('overflow-hidden');
+
+            const students = cachedStudents;
+            const settings = cachedSettings;
+            const stu = students.find(s => s.id === studentId);
+            if (!stu || !settings) return;
+
+            const theme = getStatusThemePalette(stu.feeStatus);
+            const container = document.getElementById('detailModalContainer');
+            const header = document.getElementById('detailModalHeader');
+            const idBadge = document.getElementById('detailIdBadge');
+            const statusBadge = document.getElementById('detailStatusBadge');
+            const daysBadge = document.getElementById('detailDaysBadge');
+            const body = document.getElementById('detailModalBody');
+            const footer = document.getElementById('detailModalFooter');
+
+            container.className = `bg-themeWhite w-full max-w-xl rounded-2xl sm:rounded-3xl ${theme.modalBorder} shadow-2xl overflow-hidden modal-animate my-auto max-h-[92vh] flex flex-col`;
+            header.className = `px-4 sm:px-6 py-3.5 sm:py-5 ${theme.headerBg} flex items-center justify-between gap-2 shrink-0`;
+            statusBadge.className = `px-1.5 sm:px-2 py-0.5 rounded ${theme.badgeClass} text-[9px] sm:text-[10px] font-extrabold uppercase`;
+            statusBadge.innerText = theme.badgeText;
+            body.className = `p-3.5 sm:p-6 overflow-y-auto space-y-3.5 sm:space-y-4 text-xs ${theme.bodyBg}`;
+            footer.className = `px-4 sm:px-6 py-3 sm:py-4 border-t ${theme.footerBg} flex flex-wrap items-center justify-between gap-2 shrink-0`;
+
+            if (stu.feeStatus === 'overdue' || stu.feeStatus === 'dues') {
+                idBadge.className = 'id-blink px-1.5 sm:px-2 py-0.5 rounded bg-black/35 text-themeWhite text-[9px] sm:text-[10px] font-extrabold uppercase';
+            } else {
+                idBadge.className = 'px-1.5 sm:px-2 py-0.5 rounded bg-black/20 text-themeWhite text-[9px] sm:text-[10px] font-extrabold uppercase';
+            }
+
+            const daysOverdue = getDaysPastDate(stu.validTill);
+            const daysSinceJoin = getDaysPastDate(stu.joinDate);
+
+            if (stu.feeStatus === 'overdue' && daysOverdue > 0) {
+                daysBadge.classList.remove('hidden');
+                if (daysOverdue <= GRACE_PERIOD_DAYS) {
+                    const left = GRACE_PERIOD_DAYS - daysOverdue;
+                    daysBadge.innerText = `Due ${daysOverdue}d ago • Grace ${left}d left`;
+                } else {
+                    daysBadge.innerText = `Due ${daysOverdue}d ago • Seat Released`;
+                }
+            } else if (stu.feeStatus === 'dues') {
+                daysBadge.classList.remove('hidden');
+                daysBadge.innerText = daysSinceJoin > 0 ? `Dues since ${daysSinceJoin}d` : `Dues Pending Today`;
+            } else {
+                daysBadge.classList.add('hidden');
+            }
+
+            document.getElementById('detailSeatText').innerText = stu.seat ? stu.seat : '--';
+            document.getElementById('detailIdBadge').innerText = stu.id;
+            document.getElementById('detailNameText').innerText = stu.name;
+
+            const shiftObj = settings.shifts.find(sh => sh.id === stu.shift);
+            const shiftFullLabel = shiftObj ? `${shiftObj.name} (${shiftObj.time})` : stu.shift;
+            const maxSeats = Number(settings.totalSeats) || 73;
+
+            if (mode === 'profile') {
+                const seatReleasedAlert = !stu.seat ? `
+                    <div class="p-3 rounded-xl bg-red-100 border border-themeRed/40 text-themeRed text-[11px] font-bold flex items-start gap-2">
+                        <i class="fa-solid fa-triangle-exclamation mt-0.5"></i>
+                        <span>5-day grace period expired (${daysOverdue} days overdue). Previous seat <strong>${stu.previousSeat || 'N/A'}</strong> has been released. Click <strong>Renew</strong> to assign a seat again.</span>
+                    </div>
+                ` : (daysOverdue > 0 && daysOverdue <= GRACE_PERIOD_DAYS ? `
+                    <div class="p-3 rounded-xl bg-amber-100 border border-amber-400/60 text-amber-900 text-[11px] font-bold flex items-start gap-2">
+                        <i class="fa-solid fa-hourglass-half mt-0.5"></i>
+                        <span>Grace Period Active: Seat <strong>${stu.seat}</strong> is held for ${GRACE_PERIOD_DAYS - daysOverdue} more day(s) before auto-release.</span>
+                    </div>
+                ` : '');
+
+                body.innerHTML = `
+                    ${seatReleasedAlert}
+
+                    <div class="space-y-1.5">
+                        <h4 class="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider ${theme.headingText}">Personal &amp; Academic Info</h4>
+                        <div class="grid grid-cols-2 gap-2.5 sm:gap-3 p-3 sm:p-4 rounded-xl sm:rounded-2xl border ${theme.cardBg}">
+                            <div>
+                                <span class="text-[9px] sm:text-[10px] font-bold uppercase text-themeMuted block">Mobile Number</span>
+                                <span class="font-bold text-themeText text-xs sm:text-sm">${stu.phone}</span>
+                            </div>
+                            <div>
+                                <span class="text-[9px] sm:text-[10px] font-bold uppercase text-themeMuted block">Father's Name</span>
+                                <span class="font-bold text-themeText text-xs sm:text-sm">${stu.father || 'Not Provided'}</span>
+                            </div>
+                            <div>
+                                <span class="text-[9px] sm:text-[10px] font-bold uppercase text-themeMuted block">Exam Preparation</span>
+                                <span class="font-bold text-themeBlue text-xs sm:text-sm">${stu.exam || 'General Study'}</span>
+                            </div>
+                            <div>
+                                <span class="text-[9px] sm:text-[10px] font-bold uppercase text-themeMuted block">ID Proof</span>
+                                <span class="font-bold text-themeText text-xs sm:text-sm">${stu.idProof || 'Verified'}</span>
+                            </div>
+                            <div class="col-span-2 pt-1.5 border-t border-themeBorder/60">
+                                <span class="text-[9px] sm:text-[10px] font-bold uppercase text-themeMuted block">Address</span>
+                                <span class="font-semibold text-themeText">${stu.address || 'Patna, Bihar'}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <h4 class="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider ${theme.headingText}">Seat &amp; Membership Schedule</h4>
+                        <div class="p-3 sm:p-4 rounded-xl sm:rounded-2xl border ${theme.cardBg} space-y-2">
+                            <div class="flex justify-between items-center gap-2">
+                                <span class="text-themeMuted font-medium">Assigned Shift:</span>
+                                <span class="font-bold text-themeBlue text-right">${shiftFullLabel}</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-themeMuted font-medium">Joining Date:</span>
+                                <span class="font-bold text-themeText">${stu.joinDate || 'N/A'}</span>
+                            </div>
+                            <div class="p-2 sm:p-2.5 rounded-xl bg-red-50 border border-themeRed/40 flex justify-between items-center">
+                                <span class="font-bold text-themeRed"><i class="fa-regular fa-calendar-xmark mr-1"></i> Valid Till Date:</span>
+                                <span class="font-heading font-extrabold text-xs sm:text-sm text-themeRed">${stu.validTill || 'N/A'}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <h4 class="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider ${theme.headingText}">Fee &amp; Payment Summary</h4>
+                        <div class="grid grid-cols-3 gap-2 text-center">
+                            <div class="p-2.5 rounded-xl border ${theme.cardBg}">
+                                <span class="text-[9px] sm:text-[10px] font-bold uppercase text-themeMuted block">Total Fee</span>
+                                <span class="font-heading text-sm sm:text-base font-extrabold text-themeText">₹${stu.totalFee ?? 300}</span>
+                            </div>
+                            <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200">
+                                <span class="text-[9px] sm:text-[10px] font-bold uppercase text-emerald-700 block">Paid</span>
+                                <span class="font-heading text-sm sm:text-base font-extrabold text-emerald-700">₹${stu.paidFee ?? 0}</span>
+                            </div>
+                            <div class="p-2.5 rounded-xl bg-red-50 border border-red-200">
+                                <span class="text-[9px] sm:text-[10px] font-bold uppercase text-themeRed block">Dues</span>
+                                <span class="font-heading text-sm sm:text-base font-extrabold text-themeRed">₹${stu.dueAmount ?? 0}</span>
+                            </div>
+                        </div>
+                        <p class="text-[10px] sm:text-[11px] text-themeMuted text-right">Payment Mode: <strong class="text-themeText">${stu.payMode || 'Cash'}</strong></p>
+                    </div>
+                `;
+
+                const waText = encodeURIComponent(
+`Hello *${stu.name}* (${stu.id}),
+Greetings from *${settings.libraryName}*!
+
+*Seat:* ${stu.seat || 'Released'} | *Shift:* ${shiftObj ? shiftObj.name : stu.shift}
+*Valid Till:* ${stu.validTill}
+*Paid:* ₹${stu.paidFee ?? 0} | *Pending Dues:* ₹${stu.dueAmount ?? 0}
+
+Thank you!`
+                );
+
+                const hasPendingDues = (stu.feeStatus === 'dues' || stu.feeStatus === 'overdue' || (Number(stu.dueAmount) > 0));
+                const payDuesBtnHtml = hasPendingDues ? `
+                    <button type="button" onclick="openStudentDetailModal('${stu.id}', 'paydues')" class="px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-themeWhite text-[11px] sm:text-xs font-bold transition flex items-center gap-1 cursor-pointer shadow-2xs">
+                        <i class="fa-solid fa-indian-rupee-sign"></i> Pay Dues (₹${stu.dueAmount})
+                    </button>
+                ` : '';
+
+                footer.innerHTML = `
+                    <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                        <button type="button" onclick="openStudentDetailModal('${stu.id}', 'edit')" class="px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl bg-themeBlue hover:bg-themeBlueHover text-themeWhite text-[11px] sm:text-xs font-bold transition flex items-center gap-1 cursor-pointer">
+                            <i class="fa-solid fa-pen-to-square"></i> Edit
+                        </button>
+                        ${payDuesBtnHtml}
+                        <button type="button" onclick="openStudentDetailModal('${stu.id}', 'renew')" class="px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-themeRed hover:bg-themeRedHover text-themeWhite text-[11px] sm:text-xs font-bold transition flex items-center gap-1 cursor-pointer">
+                            <i class="fa-solid fa-rotate"></i> Renew
+                        </button>
+                        <a href="https://wa.me/91${stu.phone}?text=${waText}" target="_blank" class="px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-themeWhite text-[11px] sm:text-xs font-bold transition flex items-center">
+                            <i class="fa-brands fa-whatsapp text-sm"></i>
+                        </a>
+                    </div>
+                    <button type="button" onclick="removeStudentRecord('${stu.id}')" title="Remove Student" class="px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl bg-white border border-themeRed/30 text-themeRed hover:bg-themeRed hover:text-themeWhite text-[11px] sm:text-xs font-bold transition cursor-pointer">
+                        <i class="fa-solid fa-trash-can"></i>
+                    </button>
+                `;
+
+            } else if (mode === 'paydues') {
+                const pendingAmount = Number(stu.dueAmount) || 0;
+
+                body.innerHTML = `
+                    <form id="payDuesForm" onsubmit="processPayDuesOnly(event)" class="space-y-3.5">
+                        <div class="flex items-center justify-between">
+                            <h4 class="text-xs font-extrabold uppercase tracking-wider ${theme.headingText}">Clear Previous Dues / Balance</h4>
+                            <button type="button" onclick="openStudentDetailModal('${stu.id}', 'profile')" class="text-xs font-bold text-themeMuted hover:text-themeText cursor-pointer">Cancel</button>
+                        </div>
+
+                        <div class="p-3 rounded-xl bg-amber-50 border border-amber-300 flex items-center justify-between text-xs">
+                            <span class="font-bold text-amber-900">Current Validity (Unchanged):</span>
+                            <span class="font-heading font-extrabold text-themeBlue">${stu.validTill}</span>
+                        </div>
+
+                        <div class="p-3.5 sm:p-4 rounded-2xl border ${theme.cardBg} space-y-3">
+                            <div class="flex items-center justify-between border-b border-themeBorder pb-2">
+                                <h5 class="font-heading text-sm font-extrabold text-themeBlue">Fee &amp; Payment Record</h5>
+                                <span id="duesModalStatusBadge" class="px-2 py-0.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-extrabold uppercase">
+                                    Paid
+                                </span>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-2.5 sm:gap-3">
+                                <div>
+                                    <label class="block text-[9px] sm:text-[10px] font-bold uppercase text-themeText mb-1">Previous Dues (₹)</label>
+                                    <input type="number" id="duesTotalInput" readonly value="${pendingAmount}" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-themeSubtle text-xs sm:text-sm font-extrabold text-themeText focus:outline-none">
+                                </div>
+
+                                <div>
+                                    <label class="block text-[9px] sm:text-[10px] font-bold uppercase text-themeText mb-1">Paying Now (₹) *</label>
+                                    <input type="number" id="duesPayingInput" required min="1" max="${pendingAmount}" value="${pendingAmount}" oninput="recalcPayDuesOnly()" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-themeSubtle/40 focus:bg-themeWhite focus:outline-none focus:border-themeBlue text-xs sm:text-sm font-bold text-emerald-700">
+                                </div>
+
+                                <div>
+                                    <label class="block text-[9px] sm:text-[10px] font-bold uppercase text-themeText mb-1">Remaining Dues (₹)</label>
+                                    <input type="number" id="duesRemainingInput" readonly value="0" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-themeSubtle text-xs sm:text-sm font-extrabold text-themeRed focus:outline-none">
+                                </div>
+
+                                <div>
+                                    <label class="block text-[9px] sm:text-[10px] font-bold uppercase text-themeText mb-1">Payment Mode</label>
+                                    <select id="duesPayMode" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-themeSubtle/40 focus:bg-themeWhite focus:outline-none focus:border-themeBlue text-xs font-semibold">
+                                        <option value="Cash">Cash</option>
+                                        <option value="UPI / QR">UPI / PhonePe / GPay</option>
+                                        <option value="Bank Transfer">Bank Transfer</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                `;
+
+                footer.innerHTML = `
+                    <button type="button" onclick="openStudentDetailModal('${stu.id}', 'profile')" class="px-4 py-2 rounded-xl bg-white border border-themeBorder text-xs font-bold text-themeMuted cursor-pointer">
+                        Back
+                    </button>
+                    <button type="submit" form="payDuesForm" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-themeWhite text-xs font-bold shadow-sm cursor-pointer">
+                        <i class="fa-solid fa-check-double mr-1"></i> Save Payment
+                    </button>
+                `;
+
+            } else if (mode === 'edit') {
+                const shiftOptions = settings.shifts.map(sh => 
+                    `<option value="${sh.id}" ${sh.id === stu.shift ? 'selected' : ''}>${sh.name} (${sh.time})</option>`
+                ).join('');
+
+                body.innerHTML = `
+                    <form id="editStudentForm" onsubmit="saveEditedStudent(event)" class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h4 class="text-xs font-extrabold uppercase tracking-wider ${theme.headingText}">Edit Student Details</h4>
+                            <button type="button" onclick="openStudentDetailModal('${stu.id}', 'profile')" class="text-xs font-bold text-themeMuted hover:text-themeText cursor-pointer">Cancel</button>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 p-3.5 sm:p-4 rounded-2xl border ${theme.cardBg}">
+                            <div>
+                                <label class="block text-[9px] sm:text-[10px] font-bold uppercase text-themeMuted mb-1">Student Name *</label>
+                                <input type="text" id="editName" required value="${stu.name}" class="w-full px-3 py-2 rounded-xl border border-themeBorder text-xs font-bold">
+                            </div>
+                            <div>
+                                <label class="block text-[9px] sm:text-[10px] font-bold uppercase text-themeMuted mb-1">Mobile Number *</label>
+                                <input type="tel" id="editPhone" required pattern="[0-9]{10}" maxlength="10" value="${stu.phone}" class="w-full px-3 py-2 rounded-xl border border-themeBorder text-xs font-bold">
+                            </div>
+                            <div>
+                                <label class="block text-[9px] sm:text-[10px] font-bold uppercase text-themeMuted mb-1">Father's Name</label>
+                                <input type="text" id="editFather" value="${stu.father || ''}" class="w-full px-3 py-2 rounded-xl border border-themeBorder text-xs font-semibold">
+                            </div>
+                            <div>
+                                <label class="block text-[9px] sm:text-[10px] font-bold uppercase text-themeMuted mb-1">Exam Goal</label>
+                                <input type="text" id="editExam" value="${stu.exam || ''}" class="w-full px-3 py-2 rounded-xl border border-themeBorder text-xs font-semibold">
+                            </div>
+                            <div>
+                                <label class="block text-[9px] sm:text-[10px] font-bold uppercase text-themeMuted mb-1">ID Proof</label>
+                                <input type="text" id="editIdProof" value="${stu.idProof || ''}" class="w-full px-3 py-2 rounded-xl border border-themeBorder text-xs font-semibold">
+                            </div>
+                            <div>
+                                <label class="block text-[9px] sm:text-[10px] font-bold uppercase text-themeMuted mb-1">Seat Number (1–${maxSeats})</label>
+                                <input type="number" min="1" max="${maxSeats}" id="editSeat" value="${stu.seat || ''}" placeholder="1 - ${maxSeats}" class="w-full px-3 py-2 rounded-xl border border-themeBorder text-xs font-extrabold text-themeBlue">
+                            </div>
+                            <div>
+                                <label class="block text-[9px] sm:text-[10px] font-bold uppercase text-themeMuted mb-1">Shift *</label>
+                                <select id="editShift" class="w-full px-3 py-2 rounded-xl border border-themeBorder text-xs font-bold text-themeBlue">${shiftOptions}</select>
+                            </div>
+                            <div>
+                                <label class="block text-[9px] sm:text-[10px] font-bold uppercase text-themeRed mb-1">Valid Till Date *</label>
+                                <input type="date" id="editValidTill" required value="${stu.validTill || ''}" class="w-full px-3 py-2 rounded-xl border border-themeRed/50 text-xs font-extrabold text-themeRed">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-[9px] sm:text-[10px] font-bold uppercase text-themeMuted mb-1">Address</label>
+                                <input type="text" id="editAddress" value="${stu.address || ''}" class="w-full px-3 py-2 rounded-xl border border-themeBorder text-xs font-semibold">
+                            </div>
+                        </div>
+                    </form>
+                `;
+
+                footer.innerHTML = `
+                    <button type="button" onclick="openStudentDetailModal('${stu.id}', 'profile')" class="px-4 py-2 rounded-xl bg-white border border-themeBorder text-xs font-bold text-themeMuted cursor-pointer">
+                        Back
+                    </button>
+                    <button type="submit" form="editStudentForm" class="px-5 py-2 rounded-xl bg-themeBlue hover:bg-themeBlueHover text-themeWhite text-xs font-bold shadow-sm cursor-pointer">
+                        <i class="fa-solid fa-floppy-disk mr-1"></i> Save Changes
+                    </button>
+                `;
+
+            } else if (mode === 'renew') {
+                const baseMonthlyFee = shiftObj ? Number(shiftObj.fee) : (Number(stu.totalFee) || (stu.shift === 'fullday' ? 600 : 300));
+                const previousDues = Number(stu.dueAmount) || 0;
+                const initialTotal = baseMonthlyFee + previousDues;
+
+                const needsNewSeat = !stu.seat;
+                const vacantSeats = getVacantSeatsForShift(stu.shift, students, maxSeats, stu.id);
+                const oldSeatStillFree = stu.previousSeat && vacantSeats.includes(String(stu.previousSeat));
+
+                let seatReassignHtml = '';
+                if (needsNewSeat) {
+                    const seatOptionsHtml = vacantSeats.map(code => {
+                        const isOld = code === String(stu.previousSeat);
+                        return `<option value="${code}" ${isOld ? 'selected' : ''}>Seat ${code}${isOld ? ' (Previous Seat - Available)' : ''}</option>`;
+                    }).join('');
+
+                    const seatNotice = oldSeatStillFree
+                        ? `Previous seat <strong>${stu.previousSeat}</strong> is still free, or pick another seat below.`
+                        : `Previous seat <strong>${stu.previousSeat || 'N/A'}</strong> is no longer available. Please select a new vacant seat.`;
+
+                    seatReassignHtml = `
+                        <div class="p-3.5 rounded-2xl bg-red-50 border-2 border-themeRed/50 space-y-2">
+                            <label for="renewSeatSelect" class="block text-[10px] font-extrabold uppercase text-themeRed">
+                                <i class="fa-solid fa-chair mr-1"></i> Select Seat for Renewal *
+                            </label>
+                            <p class="text-[11px] text-themeText font-medium">${seatNotice}</p>
+                            <select id="renewSeatSelect" required class="w-full px-3 py-2.5 rounded-xl border border-themeRed/40 bg-themeWhite text-xs sm:text-sm font-extrabold text-themeBlue focus:outline-none focus:border-themeBlue">
+                                ${vacantSeats.length > 0 ? seatOptionsHtml : '<option value="">No vacant seats in this shift</option>'}
+                            </select>
+                        </div>
+                    `;
+                }
+
+                body.innerHTML = `
+                    <form id="renewPaymentForm" onsubmit="processStudentRenewal(event)" class="space-y-3.5">
+                        <div class="flex items-center justify-between">
+                            <h4 class="text-xs font-extrabold uppercase tracking-wider ${theme.headingText}">Renew Membership &amp; Payment</h4>
+                            <button type="button" onclick="openStudentDetailModal('${stu.id}', 'profile')" class="text-xs font-bold text-themeMuted hover:text-themeText cursor-pointer">Cancel</button>
+                        </div>
+
+                        ${seatReassignHtml}
+
+                        <div class="p-3.5 rounded-2xl border ${theme.cardBg} space-y-2.5">
+                            <label class="block text-[10px] font-extrabold uppercase text-themeBlue">1. Extend Duration</label>
+                            <div class="grid grid-cols-12 gap-2">
+                                <input type="number" id="renewQty" min="1" max="365" value="1" oninput="updateRenewPreview('${stu.validTill}', ${baseMonthlyFee}, ${previousDues})" class="col-span-5 px-3 py-2 rounded-xl border border-themeBorder text-xs sm:text-sm font-extrabold text-center text-themeBlue">
+                                <select id="renewUnit" onchange="updateRenewPreview('${stu.validTill}', ${baseMonthlyFee}, ${previousDues})" class="col-span-7 px-3 py-2 rounded-xl border border-themeBorder text-xs font-bold">
+                                    <option value="days">Days</option>
+                                    <option value="months" selected>Months</option>
+                                    <option value="years">Year(s)</option>
+                                </select>
+                            </div>
+                            <div class="p-2 rounded-xl bg-red-50 border border-themeRed/30 flex justify-between items-center text-xs">
+                                <span class="font-bold text-themeRed">New Valid Till:</span>
+                                <span id="renewNewDateText" class="font-heading font-extrabold text-themeRed">--</span>
+                            </div>
+                        </div>
+
+                        <div class="p-3.5 rounded-2xl border ${theme.cardBg} space-y-3">
+                            <div class="flex items-center justify-between border-b border-themeBorder pb-2">
+                                <h5 class="font-heading text-sm font-extrabold text-themeBlue">2. Fee &amp; Payment Record</h5>
+                                <span id="renewFeeStatusBadge" class="px-2 py-0.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-extrabold uppercase">
+                                    Paid
+                                </span>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-2.5 sm:gap-3">
+                                <div>
+                                    <label class="block text-[9px] sm:text-[10px] font-bold uppercase text-themeText mb-1">Total Fee (₹) *</label>
+                                    <input type="number" id="renewTotalPayable" required min="0" value="${initialTotal}" oninput="recalcRenewDues()" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-themeSubtle/40 focus:bg-themeWhite focus:outline-none focus:border-themeBlue text-xs sm:text-sm font-bold text-themeText">
+                                </div>
+
+                                <div>
+                                    <label class="block text-[9px] sm:text-[10px] font-bold uppercase text-themeText mb-1">Amount Paid (₹) *</label>
+                                    <input type="number" id="renewPayingNow" required min="0" value="${initialTotal}" oninput="recalcRenewDues()" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-themeSubtle/40 focus:bg-themeWhite focus:outline-none focus:border-themeBlue text-xs sm:text-sm font-bold text-emerald-700">
+                                </div>
+
+                                <div>
+                                    <label class="block text-[9px] sm:text-[10px] font-bold uppercase text-themeText mb-1">Pending Dues (₹)</label>
+                                    <input type="number" id="renewBalanceDuesInput" readonly value="0" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-themeSubtle text-xs sm:text-sm font-extrabold text-themeRed focus:outline-none">
+                                </div>
+
+                                <div>
+                                    <label class="block text-[9px] sm:text-[10px] font-bold uppercase text-themeText mb-1">Payment Mode</label>
+                                    <select id="renewPayMode" class="w-full px-3 py-2 rounded-xl border border-themeBorder bg-themeSubtle/40 focus:bg-themeWhite focus:outline-none focus:border-themeBlue text-xs font-semibold">
+                                        <option value="Cash">Cash</option>
+                                        <option value="UPI / QR">UPI / PhonePe / GPay</option>
+                                        <option value="Bank Transfer">Bank Transfer</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                `;
+
+                footer.innerHTML = `
+                    <button type="button" onclick="openStudentDetailModal('${stu.id}', 'profile')" class="px-4 py-2 rounded-xl bg-white border border-themeBorder text-xs font-bold text-themeMuted cursor-pointer">
+                        Back
+                    </button>
+                    <button type="submit" form="renewPaymentForm" class="px-5 py-2 rounded-xl bg-themeRed hover:bg-themeRedHover text-themeWhite text-xs font-bold shadow-sm cursor-pointer">
+                        <i class="fa-solid fa-circle-check mr-1"></i> Confirm Renewal
+                    </button>
+                `;
+
+                window.updateRenewPreview(stu.validTill, baseMonthlyFee, previousDues);
+            }
+
+            const modal = document.getElementById('studentDetailModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        window.closeStudentModal = function() {
+            document.body.classList.remove('overflow-hidden');
+            const modal = document.getElementById('studentDetailModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        window.recalcPayDuesOnly = function() {
+            const prevDues = parseFloat(document.getElementById('duesTotalInput').value) || 0;
+            const paying = parseFloat(document.getElementById('duesPayingInput').value) || 0;
+            const rem = Math.max(0, prevDues - paying);
+
+            document.getElementById('duesRemainingInput').value = rem;
+
+            const badge = document.getElementById('duesModalStatusBadge');
+            if (rem === 0) {
+                badge.className = 'px-2 py-0.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-extrabold uppercase';
+                badge.innerText = 'Paid';
+            } else {
+                badge.className = 'px-2 py-0.5 rounded-lg bg-amber-50 text-amber-700 border border-amber-200 text-[10px] font-extrabold uppercase';
+                badge.innerText = `Dues: ₹${rem}`;
+            }
+        };
+
+        window.processPayDuesOnly = async function(e) {
+            e.preventDefault();
+            const idx = cachedStudents.findIndex(s => s.id === activeModalStudentId);
+            if (idx === -1) return;
+
+            const prevDues = parseFloat(document.getElementById('duesTotalInput').value) || 0;
+            const paying = parseFloat(document.getElementById('duesPayingInput').value) || 0;
+            const rem = Math.max(0, prevDues - paying);
+            const payMode = document.getElementById('duesPayMode').value;
+
+            const updatedPaid = (Number(cachedStudents[idx].paidFee) || 0) + paying;
+            const updatedStatus = (rem === 0 && getDaysPastDate(cachedStudents[idx].validTill) <= 0) ? 'paid' : cachedStudents[idx].feeStatus;
+
+            const patch = {
+                paidFee: updatedPaid,
+                dueAmount: rem,
+                payMode,
+                feeStatus: updatedStatus
+            };
+
+            await LibraryAPI.updateStudent(activeModalStudentId, patch);
+            cachedStudents[idx] = { ...cachedStudents[idx], ...patch };
+            window.renderStudentsList();
+            window.openStudentDetailModal(activeModalStudentId, 'profile');
+        };
+
+        window.saveEditedStudent = async function(e) {
+            e.preventDefault();
+            const idx = cachedStudents.findIndex(s => s.id === activeModalStudentId);
+            if (idx === -1) return;
+
+            const rawSeat = document.getElementById('editSeat').value.trim();
+            const patch = {
+                name: document.getElementById('editName').value.trim(),
+                phone: document.getElementById('editPhone').value.trim(),
+                father: document.getElementById('editFather').value.trim(),
+                exam: document.getElementById('editExam').value.trim(),
+                idProof: document.getElementById('editIdProof').value.trim(),
+                seat: rawSeat ? String(Number(rawSeat)) : "",
+                shift: document.getElementById('editShift').value,
+                validTill: document.getElementById('editValidTill').value,
+                address: document.getElementById('editAddress').value.trim()
+            };
+
+            await LibraryAPI.updateStudent(activeModalStudentId, patch);
+            cachedStudents[idx] = { ...cachedStudents[idx], ...patch };
+            window.renderStudentsList();
+            window.openStudentDetailModal(activeModalStudentId, 'profile');
+        };
+
+        window.updateRenewPreview = function(currentValidTill, baseMonthlyFee, previousDues) {
+            const qty = parseInt(document.getElementById('renewQty').value, 10) || 1;
+            const unit = document.getElementById('renewUnit').value;
+
+            const startBase = (currentValidTill && new Date(currentValidTill) > new Date()) 
+                ? new Date(currentValidTill) 
+                : new Date();
+
+            if (unit === 'days') startBase.setDate(startBase.getDate() + qty);
+            else if (unit === 'months') startBase.setMonth(startBase.getMonth() + qty);
+            else if (unit === 'years') startBase.setFullYear(startBase.getFullYear() + qty);
+
+            document.getElementById('renewNewDateText').innerText = startBase.toISOString().split('T')[0];
+
+            const periodCharge = unit === 'months' ? baseMonthlyFee * qty : (unit === 'years' ? baseMonthlyFee * 12 * qty : Math.round((baseMonthlyFee / 30) * qty));
+            const totalPayable = periodCharge + previousDues;
+
+            document.getElementById('renewTotalPayable').value = totalPayable;
+            document.getElementById('renewPayingNow').value = totalPayable;
+            window.recalcRenewDues();
+        };
+
+        window.recalcRenewDues = function() {
+            const total = parseFloat(document.getElementById('renewTotalPayable').value) || 0;
+            const paid = parseFloat(document.getElementById('renewPayingNow').value) || 0;
+            const due = Math.max(0, total - paid);
+
+            document.getElementById('renewBalanceDuesInput').value = due;
+
+            const badge = document.getElementById('renewFeeStatusBadge');
+            if (due === 0) {
+                badge.className = 'px-2 py-0.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-extrabold uppercase';
+                badge.innerText = 'Paid';
+            } else {
+                badge.className = 'px-2 py-0.5 rounded-lg bg-amber-50 text-amber-700 border border-amber-200 text-[10px] font-extrabold uppercase';
+                badge.innerText = `Dues: ₹${due}`;
+            }
+        };
+
+        window.processStudentRenewal = async function(e) {
+            e.preventDefault();
+            const idx = cachedStudents.findIndex(s => s.id === activeModalStudentId);
+            if (idx === -1) return;
+
+            const patch = {};
+            const seatSelectEl = document.getElementById('renewSeatSelect');
+            if (seatSelectEl) {
+                if (!seatSelectEl.value) {
+                    alert('No vacant seat available to assign!');
+                    return;
+                }
+                patch.seat = seatSelectEl.value;
+                patch.previousSeat = "";
+            }
+
+            const newValidDate = document.getElementById('renewNewDateText').innerText;
+            const totalPayable = parseFloat(document.getElementById('renewTotalPayable').value) || 0;
+            const payingNow = parseFloat(document.getElementById('renewPayingNow').value) || 0;
+            const remainingDues = Math.max(0, totalPayable - payingNow);
+            const payMode = document.getElementById('renewPayMode').value;
+
+            patch.validTill = newValidDate;
+            patch.totalFee = totalPayable;
+            patch.paidFee = payingNow;
+            patch.dueAmount = remainingDues;
+            patch.feeStatus = remainingDues > 0 ? 'dues' : 'paid';
+            patch.payMode = payMode;
+
+            await LibraryAPI.updateStudent(activeModalStudentId, patch);
+            cachedStudents[idx] = { ...cachedStudents[idx], ...patch };
+            window.renderStudentsList();
+            window.openStudentDetailModal(activeModalStudentId, 'profile');
+        };
+
+        window.removeStudentRecord = async function(studentId) {
+            if (!confirm(`Remove student ${studentId} and free their seat?`)) return;
+            await LibraryAPI.deleteStudent(studentId);
+            cachedStudents = cachedStudents.filter(s => s.id !== studentId);
+            window.closeStudentModal();
+            window.renderStudentsList();
+        };
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('studentDetailModal');
+            if (event.target === modal) window.closeStudentModal();
+        };
+
+        LibraryAPI.requireAuth(() => {
+            initDirectoryPage();
+        });
+    </script>
+
+</body>
+</html>

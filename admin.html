@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en" class="overflow-x-hidden">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Owner Admin Login | Vidyapati Library</title>
+    
+    <!-- Tailwind CSS Framework -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- MASTER COLOR VARIABLES -->
+    <style>
+        :root {
+            --bg-white: #ffffff;
+            --bg-subtle: #f8fafc;
+            --primary-blue: #0f2942;
+            --blue-hover: #1e3a5f;
+            --accent-red: #dc2626;
+            --red-hover: #b91c1c;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border-color: #e2e8f0;
+        }
+
+        html {
+            font-size: 13.5px;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+        @media (min-width: 640px) {
+            html {
+                font-size: 16px;
+            }
+        }
+
+        body {
+            max-width: 100%;
+            overflow-x: hidden;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-subtle);
+            color: var(--text-main);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .hero-bg {
+            background-color: var(--bg-subtle);
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(15, 41, 66, 0.07) 0%, transparent 45%),
+                radial-gradient(circle at 85% 80%, rgba(220, 38, 38, 0.06) 0%, transparent 45%),
+                linear-gradient(to right, rgba(15, 41, 66, 0.035) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(15, 41, 66, 0.035) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 26px 26px, 26px 26px;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+        .shake-error {
+            animation: shake 0.35s ease-in-out;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .card-enter {
+            animation: fadeUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+    </style>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        themeWhite: 'var(--bg-white)',
+                        themeSubtle: 'var(--bg-subtle)',
+                        themeBlue: 'var(--primary-blue)',
+                        themeBlueHover: 'var(--blue-hover)',
+                        themeRed: 'var(--accent-red)',
+                        themeRedHover: 'var(--red-hover)',
+                        themeText: 'var(--text-main)',
+                        themeMuted: 'var(--text-muted)',
+                        themeBorder: 'var(--border-color)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased selection:bg-themeRed selection:text-themeWhite hero-bg">
+
+    <!-- 1. EXECUTIVE TOP BAR -->
+    <header class="sticky top-0 z-40 bg-themeWhite/95 backdrop-blur-lg border-b border-themeBorder shadow-xs">
+        <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 h-13 py-2.5 sm:h-[68px] flex items-center justify-between gap-2">
+            
+            <div class="flex items-center gap-2.5 sm:gap-3 select-none min-w-0">
+                <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-themeBlue text-themeWhite flex items-center justify-center text-xs sm:text-base shadow-sm relative overflow-hidden shrink-0">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span class="absolute bottom-0 inset-x-0 h-1 bg-themeRed"></span>
+                </div>
+                <div class="min-w-0">
+                    <span class="font-heading text-base sm:text-xl font-extrabold text-themeBlue tracking-tight block leading-none truncate">
+                        Vidyapati <span class="text-themeRed">Library</span>
+                    </span>
+                    <p class="text-[8px] sm:text-[10px] font-bold text-themeMuted tracking-widest uppercase mt-0.5 truncate">Owner Administration</p>
+                </div>
+            </div>
+
+            <a href="index.html" class="inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg sm:rounded-xl bg-themeSubtle border border-themeBorder text-themeBlue text-xs font-extrabold hover:bg-themeBlue hover:text-themeWhite transition shrink-0">
+                <i class="fa-solid fa-arrow-left text-themeRed"></i>
+                <span>Home</span>
+            </a>
+
+        </div>
+    </header>
+
+    <!-- 2. CENTERED ADMIN LOGIN CARD -->
+    <main class="flex-1 flex items-center justify-center px-3.5 py-7 sm:py-14">
+        <div id="loginCard" class="card-enter w-full max-w-md bg-themeWhite rounded-2xl sm:rounded-3xl border border-themeBorder shadow-xl overflow-hidden">
+            
+            <div class="h-1.5 w-full bg-gradient-to-r from-themeBlue via-themeRed to-themeBlue"></div>
+
+            <div class="px-4 sm:px-8 pt-6 sm:pt-8 pb-5 sm:pb-6 text-center border-b border-themeBorder bg-gradient-to-b from-themeSubtle/90 to-themeWhite">
+                <div class="relative inline-flex items-center justify-center w-12 h-12 sm:w-16 sm:h-16 rounded-2xl bg-themeBlue text-themeWhite text-lg sm:text-2xl mx-auto mb-3 shadow-md ring-4 ring-themeBlue/10">
+                    <i class="fa-solid fa-user-shield"></i>
+                    <span class="w-3.5 h-3.5 rounded-full bg-themeRed border-2 border-themeWhite absolute -top-1 -right-1"></span>
+                </div>
+                
+                <div>
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-red-50 border border-themeRed/20 text-themeRed text-[9px] sm:text-[10px] font-extrabold uppercase tracking-widest mb-2">
+                        <i class="fa-solid fa-lock text-[8px]"></i> Restricted Access
+                    </span>
+                    <h1 class="font-heading text-xl sm:text-2xl font-extrabold text-themeBlue tracking-tight">
+                        Owner Portal Login
+                    </h1>
+                    <p class="text-[11px] sm:text-xs text-themeMuted mt-1 font-medium">
+                        Sign in with authorized administrator credentials
+                    </p>
+                </div>
+            </div>
+
+            <form id="adminLoginForm" class="p-4 sm:p-8 space-y-4 sm:space-y-5">
+                
+                <div>
+                    <label for="adminEmail" class="block text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-themeText mb-1">
+                        Administrator Email
+                    </label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-themeMuted text-xs sm:text-sm">
+                            <i class="fa-solid fa-envelope"></i>
+                        </span>
+                        <input 
+                            type="email" 
+                            id="adminEmail" 
+                            required 
+                            autocomplete="username"
+                            placeholder="admin@vidyapatilibrary.in" 
+                            class="w-full pl-9 sm:pl-10 pr-3.5 py-2.5 sm:py-3 rounded-xl border border-themeBorder bg-themeSubtle/50 focus:bg-themeWhite focus:outline-none focus:border-themeBlue text-xs sm:text-sm font-medium transition"
+                        >
+                    </div>
+                </div>
+
+                <div>
+                    <label for="adminPassword" class="block text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-themeText mb-1">
+                        Security Password
+                    </label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-themeMuted text-xs sm:text-sm">
+                            <i class="fa-solid fa-lock"></i>
+                        </span>
+                        <input 
+                            type="password" 
+                            id="adminPassword" 
+                            required 
+                            autocomplete="current-password"
+                            placeholder="••••••••••••" 
+                            class="w-full pl-9 sm:pl-10 pr-10 py-2.5 sm:py-3 rounded-xl border border-themeBorder bg-themeSubtle/50 focus:bg-themeWhite focus:outline-none focus:border-themeBlue text-xs sm:text-sm font-medium transition"
+                        >
+                        <button 
+                            type="button" 
+                            onclick="togglePass()" 
+                            aria-label="Toggle Password Visibility"
+                            class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-themeMuted hover:text-themeBlue text-xs sm:text-sm cursor-pointer transition"
+                        >
+                            <i id="passEyeIcon" class="fa-regular fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="authAlert" class="hidden text-xs font-bold p-3 rounded-xl flex items-center gap-2">
+                    <i id="authAlertIcon" class="fa-solid fa-circle-exclamation text-sm shrink-0"></i>
+                    <span id="authAlertText">Invalid administrator email or password.</span>
+                </div>
+
+                <button 
+                    type="submit" 
+                    id="loginBtn"
+                    class="w-full py-3 sm:py-3.5 px-5 rounded-xl bg-themeBlue text-themeWhite font-heading font-bold text-xs sm:text-sm hover:bg-themeBlueHover shadow-md shadow-themeBlue/20 transition flex items-center justify-center gap-2 cursor-pointer"
+                >
+                    <i class="fa-solid fa-right-to-bracket text-themeRed"></i>
+                    <span>Access Owner Dashboard</span>
+                    <i class="fa-solid fa-arrow-right text-xs"></i>
+                </button>
+
+                <div class="pt-3.5 border-t border-themeBorder flex items-center justify-center gap-2 text-[10px] sm:text-[11px] text-themeMuted">
+                    <span class="inline-flex items-center gap-1.5 font-semibold">
+                        <i class="fa-solid fa-shield-halved text-themeBlue"></i> Secured by Firebase Authentication
+                    </span>
+                </div>
+
+            </form>
+        </div>
+    </main>
+
+    <!-- 3. COMPACT FOOTER -->
+    <footer class="bg-themeBlue text-themeWhite border-t-4 border-themeRed py-4 sm:py-5">
+        <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-1.5 text-[11px] sm:text-xs text-slate-300 text-center">
+            <p class="select-none"><strong class="text-themeWhite">Vidyapati Library</strong> • Mahendru, Patna</p>
+            <p class="text-[10px] sm:text-[11px] text-slate-400">&copy; 2026 Authorized Access Only</p>
+        </div>
+    </footer>
+
+    <!-- 4. UI & FIREBASE AUTH SCRIPT -->
+    <script>
+        function togglePass() {
+            const passInput = document.getElementById('adminPassword');
+            const eyeIcon = document.getElementById('passEyeIcon');
+            if (passInput.type === 'password') {
+                passInput.type = 'text';
+                eyeIcon.className = 'fa-regular fa-eye-slash';
+            } else {
+                passInput.type = 'password';
+                eyeIcon.className = 'fa-regular fa-eye';
+            }
+        }
+    </script>
+
+    <script type="module">
+        import { auth, LibraryAPI } from "./firebase-api.js";
+        import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+        // Agar admin pehle se logged in hai toh seedha dashboard par bhej do
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                window.location.replace('dashboard.html');
+            }
+        });
+
+        document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const emailInput = document.getElementById('adminEmail').value.trim();
+            const passInput  = document.getElementById('adminPassword').value;
+            const alertBox   = document.getElementById('authAlert');
+            const alertIcon  = document.getElementById('authAlertIcon');
+            const alertText  = document.getElementById('authAlertText');
+            const card       = document.getElementById('loginCard');
+            const loginBtn   = document.getElementById('loginBtn');
+
+            alertBox.classList.add('hidden');
+            loginBtn.disabled = true;
+            loginBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Verifying...</span>';
+
+            try {
+                await LibraryAPI.loginAdmin(emailInput, passInput);
+
+                alertBox.classList.remove('hidden');
+                alertBox.className = 'text-xs font-bold p-3 rounded-xl flex items-center gap-2 bg-emerald-50 text-emerald-800 border border-emerald-200';
+                alertIcon.className = 'fa-solid fa-circle-check text-emerald-600 text-sm shrink-0';
+                alertText.innerText = 'Verified! Redirecting to Owner Dashboard...';
+
+                loginBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Opening Dashboard...</span>';
+                window.location.replace('dashboard.html');
+            } catch (error) {
+                alertBox.classList.remove('hidden');
+                alertBox.className = 'text-xs font-bold p-3 rounded-xl flex items-center gap-2 bg-red-50 text-themeRed border border-themeRed/30';
+                alertIcon.className = 'fa-solid fa-circle-exclamation text-themeRed text-sm shrink-0';
+                alertText.innerText = 'Access Denied! Invalid administrator email or password.';
+
+                loginBtn.disabled = false;
+                loginBtn.innerHTML = '<i class="fa-solid fa-right-to-bracket text-themeRed"></i><span>Access Owner Dashboard</span><i class="fa-solid fa-arrow-right text-xs"></i>';
+
+                card.classList.remove('shake-error');
+                void card.offsetWidth;
+                card.classList.add('shake-error');
+            }
+        });
+    </script>
+
+</body>
+</html>

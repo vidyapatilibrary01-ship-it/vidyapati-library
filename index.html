@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth overflow-x-hidden">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Vidyapati Library | Self-Study Zone, Patna</title>
+    
+    <!-- Tailwind CSS Framework -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- MASTER COLOR VARIABLES -->
+    <style>
+        :root {
+            --bg-white: #ffffff;
+            --bg-subtle: #f8fafc;
+            --primary-blue: #0f2942;
+            --blue-hover: #1e3a5f;
+            --accent-red: #dc2626;
+            --red-hover: #b91c1c;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border-color: #e2e8f0;
+        }
+
+        html {
+            font-size: 13.5px;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+        @media (min-width: 640px) {
+            html {
+                font-size: 16px;
+            }
+        }
+
+        body {
+            max-width: 100%;
+            overflow-x: hidden;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-white);
+            color: var(--text-main);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .hero-bg {
+            background-color: var(--bg-subtle);
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(15, 41, 66, 0.06) 0%, transparent 45%),
+                radial-gradient(circle at 85% 30%, rgba(220, 38, 38, 0.06) 0%, transparent 45%),
+                linear-gradient(to right, rgba(15, 41, 66, 0.035) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(15, 41, 66, 0.035) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 26px 26px, 26px 26px;
+        }
+
+        .card-hover {
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 30px -12px rgba(15, 41, 66, 0.12);
+        }
+
+        @keyframes modalPop {
+            from { opacity: 0; transform: scale(0.95) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-animate {
+            animation: modalPop 0.2s ease-out;
+        }
+    </style>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        themeWhite: 'var(--bg-white)',
+                        themeSubtle: 'var(--bg-subtle)',
+                        themeBlue: 'var(--primary-blue)',
+                        themeBlueHover: 'var(--blue-hover)',
+                        themeRed: 'var(--accent-red)',
+                        themeRedHover: 'var(--red-hover)',
+                        themeText: 'var(--text-main)',
+                        themeMuted: 'var(--text-muted)',
+                        themeBorder: 'var(--border-color)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="antialiased selection:bg-themeRed selection:text-themeWhite">
+
+    <!-- 1. TOP ANNOUNCEMENT STRIP -->
+    <div class="bg-themeBlue text-themeWhite text-[11px] sm:text-xs py-1.5 sm:py-2 px-3 border-b border-white/10">
+        <div class="max-w-7xl mx-auto flex justify-between items-center gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+                <span class="relative flex h-2 w-2 shrink-0">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-themeRed opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-themeRed"></span>
+                </span>
+                <span id="topLocationText" class="font-medium text-slate-100 truncate">Admissions Open • Mahendru Post Office, Patna</span>
+            </div>
+            <div class="hidden sm:flex items-center gap-5 text-slate-300 font-medium shrink-0">
+                <span><i class="fa-regular fa-clock text-themeRed mr-1"></i> <span id="topHoursText">07:00 AM – 10:00 PM</span></span>
+                <a id="topPhoneLink" href="tel:+919123456789" class="hover:text-themeWhite transition"><i class="fa-solid fa-phone text-themeRed mr-1"></i> <span id="topPhoneText">+91 91234 56789</span></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. NAVIGATION BAR -->
+    <header class="sticky top-0 z-40 bg-themeWhite/95 backdrop-blur-lg border-b border-themeBorder shadow-xs">
+        <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-13 py-2.5 sm:h-[68px]">
+                
+                <div class="flex items-center gap-2.5 select-none min-w-0">
+                    <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-themeBlue text-themeWhite flex items-center justify-center text-xs sm:text-base shadow-sm relative overflow-hidden shrink-0">
+                        <i class="fa-solid fa-book-open"></i>
+                        <span class="absolute bottom-0 inset-x-0 h-1 bg-themeRed"></span>
+                    </div>
+                    <div class="min-w-0">
+                        <span id="navBrandName" class="font-heading text-base sm:text-xl font-extrabold text-themeBlue tracking-tight block leading-none truncate">
+                            Vidyapati <span class="text-themeRed">Library</span>
+                        </span>
+                        <p class="text-[8px] sm:text-[10px] font-bold text-themeMuted tracking-widest uppercase mt-0.5 truncate">Self-Study Sanctuary</p>
+                    </div>
+                </div>
+
+                <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-themeMuted">
+                    <a href="#home" class="hover:text-themeBlue transition">Home</a>
+                    <a href="#facilities" class="hover:text-themeBlue transition">Facilities</a>
+                    <a href="#shifts" class="hover:text-themeBlue transition">Shifts &amp; Fees</a>
+                    <a href="#location" class="hover:text-themeBlue transition">Location</a>
+                </nav>
+
+                <div class="hidden sm:flex items-center">
+                    <a href="#location" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-themeSubtle border border-themeBorder text-themeBlue text-xs font-extrabold uppercase tracking-wider hover:bg-themeBlue hover:text-themeWhite transition">
+                        <i class="fa-solid fa-location-dot text-themeRed"></i>
+                        <span>Visit Campus</span>
+                    </a>
+                </div>
+
+                <button onclick="toggleMobileMenu()" aria-label="Menu" class="md:hidden w-8 h-8 rounded-lg bg-themeSubtle border border-themeBorder text-themeBlue flex items-center justify-center text-sm shrink-0">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobileMenu" class="hidden md:hidden bg-themeWhite border-t border-themeBorder px-3.5 py-2.5 space-y-1 shadow-lg">
+            <a href="#home" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-xs font-bold text-themeText hover:bg-themeSubtle">Home</a>
+            <a href="#facilities" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-xs font-bold text-themeText hover:bg-themeSubtle">Facilities</a>
+            <a href="#shifts" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-xs font-bold text-themeText hover:bg-themeSubtle">Shifts &amp; Fees</a>
+            <a href="#location" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-xs font-bold text-themeText hover:bg-themeSubtle">Location</a>
+        </div>
+    </header>
+
+    <!-- 3. HERO SECTION -->
+    <section id="home" class="relative hero-bg border-b border-themeBorder">
+        <div class="max-w-5xl mx-auto px-3.5 sm:px-6 lg:px-8 py-8 sm:py-20 text-center">
+            
+            <div class="inline-flex items-center gap-1.5 pl-1 pr-3 py-0.5 sm:py-1 rounded-full bg-themeWhite border border-themeBorder shadow-2xs mb-3.5 sm:mb-6">
+                <span class="px-2 py-0.5 rounded-full bg-themeRed text-themeWhite text-[9px] font-extrabold uppercase">Patna</span>
+                <span id="heroLocationBadge" class="text-[11px] sm:text-xs font-bold text-themeBlue">Near Mahendru Post Office</span>
+            </div>
+
+            <h1 class="text-2xl sm:text-5xl font-extrabold text-themeBlue tracking-tight leading-tight max-w-3xl mx-auto">
+                Focused Study Space for <span class="text-themeRed">Serious Aspirants.</span>
+            </h1>
+
+            <p class="text-xs sm:text-base text-themeMuted max-w-xl mx-auto mt-2.5 sm:mt-5 leading-relaxed">
+                Air-conditioned, pin-drop silent reading hall with extra-wide desks built for <strong class="text-themeText">UPSC, BPSC, SSC, Banking &amp; University</strong> students.
+            </p>
+
+            <div class="grid grid-cols-2 sm:flex sm:flex-row items-center justify-center gap-2.5 sm:gap-4 mt-5 sm:mt-9 max-w-md sm:max-w-none mx-auto">
+                <a href="student.html" class="inline-flex items-center justify-center gap-2 px-3 py-2.5 sm:px-8 sm:py-3.5 rounded-xl sm:rounded-2xl bg-themeRed text-themeWhite font-heading font-bold text-xs sm:text-base shadow-md shadow-themeRed/25 hover:bg-themeRedHover transition">
+                    <i class="fa-solid fa-user-graduate"></i>
+                    <span>Student Portal</span>
+                </a>
+                <a href="admin.html" class="inline-flex items-center justify-center gap-2 px-3 py-2.5 sm:px-8 sm:py-3.5 rounded-xl sm:rounded-2xl bg-themeWhite text-themeBlue border-2 border-themeBorder font-heading font-bold text-xs sm:text-base shadow-xs hover:border-themeBlue transition">
+                    <i class="fa-solid fa-sliders text-themeRed"></i>
+                    <span>Admin Portal</span>
+                </a>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-3 mt-5 sm:mt-8">
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-themeWhite border border-themeBorder text-[10px] sm:text-xs font-semibold text-themeText">
+                    <i class="fa-solid fa-snowflake text-themeBlue"></i> Full AC
+                </span>
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-themeWhite border border-themeBorder text-[10px] sm:text-xs font-semibold text-themeText">
+                    <i class="fa-solid fa-wifi text-themeRed"></i> 5G Wi-Fi
+                </span>
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-themeWhite border border-themeBorder text-[10px] sm:text-xs font-semibold text-themeText">
+                    <i class="fa-solid fa-couch text-themeBlue"></i> Wide Cabins
+                </span>
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-themeWhite border border-themeBorder text-[10px] sm:text-xs font-semibold text-themeText">
+                    <i class="fa-solid fa-bolt text-themeRed"></i> 24×7 Backup
+                </span>
+            </div>
+
+            <div class="max-w-xl mx-auto mt-6 sm:mt-10 bg-themeWhite rounded-2xl border border-themeBorder shadow-sm p-3 sm:p-6 relative overflow-hidden">
+                <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-themeBlue via-themeRed to-themeBlue"></div>
+                <div class="grid grid-cols-3 divide-x divide-themeBorder">
+                    <div>
+                        <p id="statTotalSeats" class="font-heading text-lg sm:text-3xl font-extrabold text-themeBlue">73</p>
+                        <p class="text-[9px] sm:text-xs text-themeMuted font-bold uppercase mt-0.5">Total Seats</p>
+                    </div>
+                    <div>
+                        <p class="font-heading text-lg sm:text-3xl font-extrabold text-themeBlue"><span id="statDailyHours">15</span><span class="text-themeRed text-xs sm:text-xl"> Hrs</span></p>
+                        <p class="text-[9px] sm:text-xs text-themeMuted font-bold uppercase mt-0.5">Daily Timing</p>
+                    </div>
+                    <div>
+                        <p class="font-heading text-lg sm:text-3xl font-extrabold text-themeBlue">100<span class="text-themeRed">%</span></p>
+                        <p class="text-[9px] sm:text-xs text-themeMuted font-bold uppercase mt-0.5">CCTV Safe</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 4. FACILITIES -->
+    <section id="facilities" class="py-8 sm:py-16 bg-themeWhite border-b border-themeBorder">
+        <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
+            <div class="mb-5 sm:mb-10">
+                <span class="text-[10px] sm:text-xs font-extrabold uppercase tracking-widest text-themeRed">Campus Amenities</span>
+                <h2 class="text-xl sm:text-3xl font-extrabold text-themeBlue mt-0.5">Built for Comfort &amp; Focus</h2>
+            </div>
+
+            <div class="mb-3.5 sm:mb-6 p-3.5 sm:p-6 rounded-2xl bg-themeBlue text-themeWhite shadow-md">
+                <div class="flex items-start gap-3">
+                    <div class="w-9 h-9 sm:w-12 sm:h-12 rounded-xl bg-themeRed text-themeWhite flex items-center justify-center text-sm sm:text-xl shrink-0">
+                        <i class="fa-solid fa-maximize"></i>
+                    </div>
+                    <div>
+                        <span class="text-[9px] font-extrabold uppercase tracking-widest text-amber-300">Signature Comfort</span>
+                        <h3 class="font-heading text-sm sm:text-xl font-extrabold mt-0.5 leading-snug">Extra-Wide Spacious Cabins &amp; Generous Space</h3>
+                        <p class="text-[11px] sm:text-xs text-slate-300 mt-1 leading-relaxed">
+                            Wide desks and ample legroom so you can comfortably keep your laptop, books, and registers for long study hours.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-5">
+                <div class="p-3 sm:p-5 rounded-xl sm:rounded-2xl bg-themeSubtle border border-themeBorder card-hover">
+                    <div class="w-8 h-8 sm:w-11 sm:h-11 rounded-lg sm:rounded-xl bg-themeBlue text-themeWhite flex items-center justify-center text-xs sm:text-base mb-2.5">
+                        <i class="fa-solid fa-snowflake"></i>
+                    </div>
+                    <h3 class="text-xs sm:text-base font-extrabold text-themeText leading-snug">Central AC Hall</h3>
+                    <p class="text-[10px] sm:text-xs text-themeMuted mt-1 leading-relaxed">Cool, ventilated hall in all seasons.</p>
+                </div>
+
+                <div class="p-3 sm:p-5 rounded-xl sm:rounded-2xl bg-themeSubtle border border-themeBorder card-hover">
+                    <div class="w-8 h-8 sm:w-11 sm:h-11 rounded-lg sm:rounded-xl bg-themeRed text-themeWhite flex items-center justify-center text-xs sm:text-base mb-2.5">
+                        <i class="fa-solid fa-wifi"></i>
+                    </div>
+                    <h3 class="text-xs sm:text-base font-extrabold text-themeText leading-snug">5G Fiber Wi-Fi</h3>
+                    <p class="text-[10px] sm:text-xs text-themeMuted mt-1 leading-relaxed">Buffer-free internet for online classes.</p>
+                </div>
+
+                <div class="p-3 sm:p-5 rounded-xl sm:rounded-2xl bg-themeSubtle border border-themeBorder card-hover">
+                    <div class="w-8 h-8 sm:w-11 sm:h-11 rounded-lg sm:rounded-xl bg-themeBlue text-themeWhite flex items-center justify-center text-xs sm:text-base mb-2.5">
+                        <i class="fa-solid fa-lightbulb"></i>
+                    </div>
+                    <h3 class="text-xs sm:text-base font-extrabold text-themeText leading-snug">Lamp &amp; Socket</h3>
+                    <p class="text-[10px] sm:text-xs text-themeMuted mt-1 leading-relaxed">Charging port &amp; LED at every desk.</p>
+                </div>
+
+                <div class="p-3 sm:p-5 rounded-xl sm:rounded-2xl bg-themeSubtle border border-themeBorder card-hover">
+                    <div class="w-8 h-8 sm:w-11 sm:h-11 rounded-lg sm:rounded-xl bg-themeRed text-themeWhite flex items-center justify-center text-xs sm:text-base mb-2.5">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h3 class="text-xs sm:text-base font-extrabold text-themeText leading-snug">24×7 Backup</h3>
+                    <p class="text-[10px] sm:text-xs text-themeMuted mt-1 leading-relaxed">Instant inverter &amp; generator power.</p>
+                </div>
+
+                <div class="p-3 sm:p-5 rounded-xl sm:rounded-2xl bg-themeSubtle border border-themeBorder card-hover">
+                    <div class="w-8 h-8 sm:w-11 sm:h-11 rounded-lg sm:rounded-xl bg-themeBlue text-themeWhite flex items-center justify-center text-xs sm:text-base mb-2.5">
+                        <i class="fa-solid fa-droplet"></i>
+                    </div>
+                    <h3 class="text-xs sm:text-base font-extrabold text-themeText leading-snug">RO Water</h3>
+                    <p class="text-[10px] sm:text-xs text-themeMuted mt-1 leading-relaxed">Purified water &amp; clean washroom.</p>
+                </div>
+
+                <div class="p-3 sm:p-5 rounded-xl sm:rounded-2xl bg-themeSubtle border border-themeBorder card-hover">
+                    <div class="w-8 h-8 sm:w-11 sm:h-11 rounded-lg sm:rounded-xl bg-themeRed text-themeWhite flex items-center justify-center text-xs sm:text-base mb-2.5">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3 class="text-xs sm:text-base font-extrabold text-themeText leading-snug">CCTV &amp; Lockers</h3>
+                    <p class="text-[10px] sm:text-xs text-themeMuted mt-1 leading-relaxed">24-hour cameras &amp; book lockers.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. SHIFTS, FEES & PREMIUM OFFERS -->
+    <section id="shifts" class="py-8 sm:py-16 bg-themeSubtle border-b border-themeBorder">
+        <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
+            <div class="text-center max-w-lg mx-auto mb-5 sm:mb-10">
+                <span class="text-[10px] sm:text-xs font-extrabold uppercase tracking-widest text-themeBlue">Flexible Schedule &amp; Fees</span>
+                <h2 class="text-xl sm:text-3xl font-extrabold text-themeBlue mt-0.5">
+                    Shift Timings &amp; <span class="text-themeRed">Monthly Plans</span>
+                </h2>
+            </div>
+
+            <div id="dynamicShiftsGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-5">
+                <!-- Loaded live from Firestore -->
+            </div>
+
+            <div class="mt-4 sm:mt-8 bg-themeWhite rounded-2xl border border-themeBorder p-3.5 sm:p-6 shadow-sm">
+                <div class="flex items-center justify-between gap-2 mb-3.5">
+                    <div>
+                        <span class="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider text-themeRed"><i class="fa-solid fa-gift mr-1"></i> Premium Offers</span>
+                        <h3 class="font-heading text-sm sm:text-xl font-extrabold text-themeBlue">Save More on Long-Term Plans</h3>
+                    </div>
+                    <a href="student.html" class="px-3 py-1.5 rounded-lg bg-themeRed text-themeWhite text-[10px] sm:text-xs font-extrabold hover:bg-themeRedHover transition shrink-0">Enquire</a>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-4">
+                    <div class="p-3 sm:p-5 rounded-xl bg-themeSubtle border-2 border-themeBlue/20">
+                        <span class="px-2 py-0.5 rounded bg-themeBlue text-themeWhite text-[9px] font-extrabold uppercase">3 Months Plan</span>
+                        <h4 class="font-heading text-base sm:text-xl font-extrabold text-themeBlue mt-1.5">Get <span class="text-themeRed">1 Month FREE</span></h4>
+                        <p id="offer3MoText" class="text-[11px] sm:text-xs text-themeMuted mt-0.5">Total 4 months • Single: <strong>₹900</strong> | Full-Day: <strong>₹1,800</strong></p>
+                    </div>
+
+                    <div class="p-3 sm:p-5 rounded-xl bg-themeBlue text-themeWhite border-2 border-themeRed">
+                        <span class="px-2 py-0.5 rounded bg-themeRed text-themeWhite text-[9px] font-extrabold uppercase">6 Months Best Value</span>
+                        <h4 class="font-heading text-base sm:text-xl font-extrabold mt-1.5">Get <span class="text-amber-300">2 Months FREE</span></h4>
+                        <p id="offer6MoText" class="text-[11px] sm:text-xs text-slate-300 mt-0.5">Total 8 months • Single: <strong>₹1,800</strong> | Full-Day: <strong>₹3,600</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. LOCATION & MAP -->
+    <section id="location" class="py-8 sm:py-16 bg-themeWhite">
+        <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+                <div class="lg:col-span-5 space-y-3">
+                    <div>
+                        <span class="text-[10px] sm:text-xs font-extrabold uppercase tracking-widest text-themeRed">Campus Location</span>
+                        <h2 class="text-xl sm:text-3xl font-extrabold text-themeBlue mt-0.5">Find Us in Mahendru, Patna</h2>
+                    </div>
+
+                    <div class="space-y-2 text-xs sm:text-sm">
+                        <div class="flex items-start gap-2.5 p-2.5 sm:p-3 rounded-xl bg-themeSubtle border border-themeBorder">
+                            <i class="fa-solid fa-location-dot text-themeRed mt-0.5"></i>
+                            <p id="locAddressText" class="font-semibold text-themeText">Near Mahendru Post Office, Ashok Rajpath, Patna 800006</p>
+                        </div>
+                        <div class="flex items-center gap-2.5 p-2.5 sm:p-3 rounded-xl bg-themeSubtle border border-themeBorder">
+                            <i class="fa-solid fa-phone text-themeBlue"></i>
+                            <a id="locPhoneLink" href="tel:+919123456789" class="font-semibold text-themeText hover:text-themeRed">+91 91234 56789</a>
+                        </div>
+                        <div class="flex items-center gap-2.5 p-2.5 sm:p-3 rounded-xl bg-themeSubtle border border-themeBorder">
+                            <i class="fa-solid fa-envelope text-themeRed"></i>
+                            <a id="locEmailLink" href="mailto:contact@vidyapatilibrary.in" class="font-semibold text-themeText hover:text-themeRed">contact@vidyapatilibrary.in</a>
+                        </div>
+                    </div>
+
+                    <a href="https://www.google.com/maps/search/?api=1&query=Mahendru+Post+Office+Patna+Bihar+800006" target="_blank" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-themeBlue text-themeWhite text-xs font-extrabold uppercase tracking-wider hover:bg-themeBlueHover transition">
+                        <i class="fa-solid fa-diamond-turn-right text-themeRed"></i>
+                        <span>Open in Google Maps</span>
+                    </a>
+                </div>
+
+                <div class="lg:col-span-7">
+                    <div class="rounded-2xl overflow-hidden border border-themeBorder shadow-md h-[200px] sm:h-[360px]">
+                        <iframe 
+                            src="https://maps.google.com/maps?q=Mahendru%20Post%20Office,%20Patna,%20Bihar%20800006&t=&z=16&ie=UTF8&iwloc=&output=embed" 
+                            class="w-full h-full border-0" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. FOOTER -->
+    <footer class="bg-themeBlue text-themeWhite border-t-4 border-themeRed">
+        <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-8 sm:py-12">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-8">
+                <div class="col-span-2 lg:col-span-1 space-y-2.5">
+                    <div class="flex items-center gap-2 select-none">
+                        <div class="w-7 h-7 rounded-lg bg-themeWhite text-themeBlue flex items-center justify-center text-xs font-bold">
+                            <i class="fa-solid fa-book-open"></i>
+                        </div>
+                        <span id="footerBrandName" class="font-heading text-base sm:text-lg font-extrabold">Vidyapati <span class="text-themeRed">Library</span></span>
+                    </div>
+                    <p class="text-slate-300 text-xs leading-relaxed">
+                        Peaceful, air-conditioned self-study center near Mahendru Post Office, Patna.
+                    </p>
+                    <div class="flex items-center gap-2">
+                        <a id="footerWaLink" href="https://wa.me/919123456789" target="_blank" aria-label="WhatsApp" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-themeRed flex items-center justify-center text-xs transition"><i class="fa-brands fa-whatsapp"></i></a>
+                        <a href="#" aria-label="Instagram" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-themeRed flex items-center justify-center text-xs transition"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-[10px] sm:text-xs font-extrabold uppercase tracking-wider mb-2.5">Quick Links</h4>
+                    <ul class="space-y-1.5 text-xs text-slate-300">
+                        <li><a href="#home" class="hover:text-themeWhite">Home</a></li>
+                        <li><a href="#facilities" class="hover:text-themeWhite">Facilities</a></li>
+                        <li><a href="#shifts" class="hover:text-themeWhite">Shifts &amp; Fees</a></li>
+                        <li><a href="#location" class="hover:text-themeWhite">Location</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-[10px] sm:text-xs font-extrabold uppercase tracking-wider mb-2.5">Policies</h4>
+                    <ul class="space-y-1.5 text-xs text-slate-300">
+                        <li><button onclick="openPolicyModal('terms')" class="hover:text-themeWhite cursor-pointer">Terms &amp; Conditions</button></li>
+                        <li><button onclick="openPolicyModal('privacy')" class="hover:text-themeWhite cursor-pointer">Privacy Policy</button></li>
+                        <li><button onclick="openPolicyModal('rules')" class="hover:text-themeWhite cursor-pointer">Library Rules</button></li>
+                        <li><button onclick="openPolicyModal('refund')" class="hover:text-themeWhite cursor-pointer">Refund Policy</button></li>
+                    </ul>
+                </div>
+
+                <div class="col-span-2 lg:col-span-1">
+                    <h4 class="text-[10px] sm:text-xs font-extrabold uppercase tracking-wider mb-2.5">Portals</h4>
+                    <ul class="space-y-1.5 text-xs text-slate-300">
+                        <li><a href="student.html" class="hover:text-themeWhite"><i class="fa-solid fa-angle-right text-themeRed mr-1.5"></i>Student Portal</a></li>
+                        <li><a href="admin.html" class="hover:text-themeWhite"><i class="fa-solid fa-angle-right text-themeRed mr-1.5"></i>Admin Portal</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-7 pt-4 border-t border-white/15 flex flex-col sm:flex-row justify-between items-center text-[11px] text-slate-300 gap-2 text-center">
+                <p>&copy; 2026 <strong id="footerCopyName" class="text-themeWhite">Vidyapati Library</strong>, Mahendru, Patna.</p>
+                <div class="flex items-center gap-4">
+                    <button onclick="openPolicyModal('terms')" class="hover:text-themeWhite cursor-pointer">Terms</button>
+                    <button onclick="openPolicyModal('privacy')" class="hover:text-themeWhite cursor-pointer">Privacy</button>
+                    <button onclick="openPolicyModal('rules')" class="hover:text-themeWhite cursor-pointer">Rules</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 8. POLICY MODAL -->
+    <div id="policyModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/65 backdrop-blur-xs p-3">
+        <div class="bg-themeWhite w-full max-w-md rounded-2xl shadow-2xl overflow-hidden border border-themeBorder modal-animate">
+            <div class="bg-themeBlue px-4 py-3 text-themeWhite flex justify-between items-center border-b-2 border-themeRed">
+                <h3 id="policyTitle" class="font-heading text-sm font-extrabold">Terms &amp; Conditions</h3>
+                <button onclick="closePolicyModal()" class="text-white/80 hover:text-white text-sm cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="policyContent" class="p-4 text-xs text-themeMuted space-y-2 max-h-[60vh] overflow-y-auto leading-relaxed"></div>
+            <div class="px-4 py-2.5 bg-themeSubtle border-t border-themeBorder flex justify-end">
+                <button onclick="closePolicyModal()" class="px-4 py-1.5 rounded-lg bg-themeBlue text-themeWhite text-xs font-bold cursor-pointer">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 9. UI JAVASCRIPT -->
+    <script>
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        }
+
+        const policies = {
+            terms: {
+                title: 'Terms & Conditions',
+                body: `
+                    <p><strong>1. Registration:</strong> Admission is subject to valid ID verification and seat availability.</p>
+                    <p><strong>2. Shift Timing:</strong> Members must follow their allotted shift schedule.</p>
+                    <p><strong>3. Non-Transferable:</strong> Seats and login IDs cannot be shared with outsiders.</p>
+                    <p><strong>4. Property Care:</strong> Any damage to library desks or electronics is chargeable.</p>
+                `
+            },
+            privacy: {
+                title: 'Privacy Policy',
+                body: `
+                    <p><strong>1. Data Usage:</strong> Student details are collected strictly for library records and security.</p>
+                    <p><strong>2. Confidentiality:</strong> Personal information is never shared with third parties.</p>
+                    <p><strong>3. CCTV Monitoring:</strong> Common halls are under CCTV surveillance for member safety.</p>
+                `
+            },
+            rules: {
+                title: 'Library Rules & Conduct',
+                body: `
+                    <p><strong>1. Pin-Drop Silence:</strong> Keep phones on silent mode; phone calls are not allowed inside the hall.</p>
+                    <p><strong>2. Cleanliness:</strong> Eating meals inside the study zone is prohibited.</p>
+                    <p><strong>3. Belongings:</strong> Keep your laptops and books secure; management is not liable for unattended items.</p>
+                `
+            },
+            refund: {
+                title: 'Membership & Refund Policy',
+                body: `
+                    <p><strong>1. Timely Renewal:</strong> Fees must be paid before the due date to retain your seat.</p>
+                    <p><strong>2. No Refunds:</strong> Membership fees are non-refundable and non-transferable once paid.</p>
+                    <p><strong>3. Grace Period:</strong> Unpaid seats past the due date may be reassigned.</p>
+                `
+            }
+        };
+
+        function openPolicyModal(type) {
+            const modal = document.getElementById('policyModal');
+            document.getElementById('policyTitle').innerText = policies[type].title;
+            document.getElementById('policyContent').innerHTML = policies[type].body;
+            document.body.classList.add('overflow-hidden');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closePolicyModal() {
+            const modal = document.getElementById('policyModal');
+            document.body.classList.remove('overflow-hidden');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        window.onclick = function(event) {
+            const policyModal = document.getElementById('policyModal');
+            if (event.target === policyModal) closePolicyModal();
+        };
+    </script>
+
+    <!-- 10. FIREBASE DATA HYDRATION -->
+    <script type="module">
+        import { LibraryAPI } from "./firebase-api.js";
+
+        async function hydrateHomePage() {
+            const s = await LibraryAPI.getSettings();
+
+            document.getElementById('topLocationText').innerText = `Admissions Open • ${s.shortLocation || s.address}`;
+            document.getElementById('topHoursText').innerText = s.hours;
+            document.getElementById('topPhoneText').innerText = s.phoneDisplay;
+            document.getElementById('topPhoneLink').href = `tel:+${s.phoneRaw}`;
+
+            document.getElementById('statTotalSeats').innerText = s.totalSeats;
+            document.getElementById('statDailyHours').innerText = s.dailyHoursCount || '15';
+
+            document.getElementById('locAddressText').innerText = s.address;
+            document.getElementById('locPhoneLink').innerText = s.phoneDisplay;
+            document.getElementById('locPhoneLink').href = `tel:+${s.phoneRaw}`;
+            document.getElementById('locEmailLink').innerText = s.email;
+            document.getElementById('locEmailLink').href = `mailto:${s.email}`;
+            document.getElementById('footerWaLink').href = `https://wa.me/${s.whatsapp}`;
+            document.getElementById('footerCopyName').innerText = s.libraryName;
+
+            const shiftsGrid = document.getElementById('dynamicShiftsGrid');
+            shiftsGrid.innerHTML = s.shifts.map((shift, idx) => {
+                const isFullDay = shift.id === 'fullday';
+                if (isFullDay) {
+                    return `
+                        <div class="bg-themeBlue text-themeWhite p-3 sm:p-5 rounded-xl sm:rounded-2xl border-2 border-themeRed shadow-md card-hover">
+                            <span class="text-[9px] font-extrabold uppercase bg-themeRed px-2 py-0.5 rounded">Full-Day</span>
+                            <h3 class="text-sm sm:text-lg font-extrabold mt-2">${shift.shortName || shift.name}</h3>
+                            <p class="text-[10px] sm:text-xs font-bold text-amber-300 mt-0.5">${shift.time}</p>
+                            <p class="font-heading text-lg sm:text-2xl font-extrabold mt-2">₹${shift.fee}<span class="text-[10px] sm:text-xs font-normal text-slate-300">/mo</span></p>
+                        </div>
+                    `;
+                }
+                return `
+                    <div class="bg-themeWhite p-3 sm:p-5 rounded-xl sm:rounded-2xl border border-themeBorder card-hover">
+                        <span class="text-[9px] font-extrabold uppercase text-themeBlue bg-themeSubtle px-2 py-0.5 rounded">Shift 0${idx + 1}</span>
+                        <h3 class="text-sm sm:text-lg font-extrabold text-themeText mt-2">${shift.shortName || shift.name}</h3>
+                        <p class="text-[10px] sm:text-xs font-bold text-themeRed mt-0.5">${shift.time}</p>
+                        <p class="font-heading text-lg sm:text-2xl font-extrabold text-themeBlue mt-2">₹${shift.fee}<span class="text-[10px] sm:text-xs font-normal text-themeMuted">/mo</span></p>
+                    </div>
+                `;
+            }).join('');
+
+            const regularShift = s.shifts.find(sh => sh.id !== 'fullday');
+            const fullDayShift = s.shifts.find(sh => sh.id === 'fullday');
+            const singleFee = regularShift ? Number(regularShift.fee) : 300;
+            const fullFee = fullDayShift ? Number(fullDayShift.fee) : 600;
+
+            document.getElementById('offer3MoText').innerHTML = `Total 4 months • Single: <strong>₹${(singleFee * 3).toLocaleString('en-IN')}</strong> | Full-Day: <strong>₹${(fullFee * 3).toLocaleString('en-IN')}</strong>`;
+            document.getElementById('offer6MoText').innerHTML = `Total 8 months • Single: <strong>₹${(singleFee * 6).toLocaleString('en-IN')}</strong> | Full-Day: <strong>₹${(fullFee * 6).toLocaleString('en-IN')}</strong>`;
+        }
+
+        hydrateHomePage();
+    </script>
+
+</body>
+</html>

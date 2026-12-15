@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth overflow-x-hidden">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Seat Enquiry &amp; Admission | Vidyapati Library</title>
+    
+    <!-- Tailwind CSS Framework -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- MASTER COLOR VARIABLES -->
+    <style>
+        :root {
+            --bg-white: #ffffff;
+            --bg-subtle: #f8fafc;
+            --primary-blue: #0f2942;
+            --blue-hover: #1e3a5f;
+            --accent-red: #dc2626;
+            --red-hover: #b91c1c;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border-color: #e2e8f0;
+        }
+
+        html {
+            font-size: 13.5px;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+        @media (min-width: 640px) {
+            html {
+                font-size: 16px;
+            }
+        }
+
+        body {
+            max-width: 100%;
+            overflow-x: hidden;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-subtle);
+            color: var(--text-main);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .hero-bg {
+            background-color: var(--bg-subtle);
+            background-image: 
+                radial-gradient(circle at 12% 18%, rgba(15, 41, 66, 0.06) 0%, transparent 45%),
+                radial-gradient(circle at 88% 25%, rgba(220, 38, 38, 0.05) 0%, transparent 45%),
+                linear-gradient(to right, rgba(15, 41, 66, 0.035) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(15, 41, 66, 0.035) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 26px 26px, 26px 26px;
+        }
+
+        .card-hover {
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 18px 30px -10px rgba(15, 41, 66, 0.10);
+        }
+    </style>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        themeWhite: 'var(--bg-white)',
+                        themeSubtle: 'var(--bg-subtle)',
+                        themeBlue: 'var(--primary-blue)',
+                        themeBlueHover: 'var(--blue-hover)',
+                        themeRed: 'var(--accent-red)',
+                        themeRedHover: 'var(--red-hover)',
+                        themeText: 'var(--text-main)',
+                        themeMuted: 'var(--text-muted)',
+                        themeBorder: 'var(--border-color)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased selection:bg-themeRed selection:text-themeWhite">
+
+    <!-- 1. EXECUTIVE TOP HEADER -->
+    <header class="sticky top-0 z-40 bg-themeWhite/95 backdrop-blur-lg border-b border-themeBorder shadow-xs">
+        <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-13 py-2.5 sm:h-[68px]">
+                
+                <div class="flex items-center gap-2.5 sm:gap-3 select-none min-w-0">
+                    <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-themeBlue text-themeWhite flex items-center justify-center text-xs sm:text-base shadow-sm relative overflow-hidden shrink-0">
+                        <i class="fa-solid fa-book-open"></i>
+                        <span class="absolute bottom-0 inset-x-0 h-1 bg-themeRed"></span>
+                    </div>
+                    <div class="min-w-0">
+                        <span id="headerBrandName" class="font-heading text-base sm:text-xl font-extrabold text-themeBlue tracking-tight block leading-none truncate">
+                            Vidyapati <span class="text-themeRed">Library</span>
+                        </span>
+                        <p class="text-[8px] sm:text-[10px] font-bold text-themeMuted tracking-widest uppercase mt-0.5 truncate">Student Enquiry Portal</p>
+                    </div>
+                </div>
+
+                <a href="index.html" class="inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg sm:rounded-xl bg-themeSubtle border border-themeBorder text-themeBlue text-xs font-extrabold hover:bg-themeBlue hover:text-themeWhite transition shrink-0">
+                    <i class="fa-solid fa-arrow-left text-themeRed"></i>
+                    <span>Home</span>
+                </a>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. MAIN ENQUIRY WORKSPACE -->
+    <main class="flex-1 hero-bg py-6 sm:py-12">
+        <div class="max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-2xl mx-auto mb-6 sm:mb-10">
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-themeWhite border border-themeBorder shadow-2xs mb-3">
+                    <span class="w-2 h-2 rounded-full bg-themeRed"></span>
+                    <span class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-themeBlue">Seat &amp; Shift Enquiry</span>
+                </div>
+                <h1 class="text-2xl sm:text-4xl font-extrabold text-themeBlue tracking-tight">
+                    Enquire for Your <span class="text-themeRed">Study Seat</span>
+                </h1>
+                <p class="text-xs sm:text-sm text-themeMuted mt-2 leading-relaxed">
+                    Choose your preferred shift and seating zone below. Send your enquiry on WhatsApp and our desk will assist you.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-start">
+                
+                <!-- LEFT (7 Cols): SHIFT & SEAT PREFERENCE SELECTOR -->
+                <div class="lg:col-span-7 space-y-4 sm:space-y-6">
+                    
+                    <!-- Step 1: Shift Selection (Loaded from Firestore) -->
+                    <div class="bg-themeWhite rounded-2xl sm:rounded-3xl border border-themeBorder shadow-sm p-4 sm:p-7">
+                        <div class="flex items-center gap-2.5 pb-3.5 border-b border-themeBorder mb-4">
+                            <span class="w-6 h-6 rounded-full bg-themeBlue text-themeWhite text-xs font-extrabold flex items-center justify-center shrink-0">1</span>
+                            <div>
+                                <h2 class="font-heading text-sm sm:text-lg font-extrabold text-themeBlue">Choose Preferred Shift</h2>
+                                <p class="text-[10px] sm:text-[11px] text-themeMuted">Select the batch timing that suits your routine</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3" id="shiftTabs">
+                            <!-- Dynamically populated from Firebase -->
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Seat Preference Selection -->
+                    <div class="bg-themeWhite rounded-2xl sm:rounded-3xl border border-themeBorder shadow-sm p-4 sm:p-7">
+                        <div class="flex items-center gap-2.5 pb-3.5 border-b border-themeBorder mb-4">
+                            <span class="w-6 h-6 rounded-full bg-themeBlue text-themeWhite text-xs font-extrabold flex items-center justify-center shrink-0">2</span>
+                            <div>
+                                <h2 class="font-heading text-sm sm:text-lg font-extrabold text-themeBlue">Seat Zone Preference</h2>
+                                <p class="text-[10px] sm:text-[11px] text-themeMuted">Choose your seating preference (confirmed at desk)</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2.5 sm:gap-3" id="seatPrefTabs">
+                            
+                            <button type="button" onclick="selectSeatPref('Any Available Seat', this)" class="seat-pref-btn text-left p-3 sm:p-4 rounded-xl sm:rounded-2xl border-2 border-themeBlue bg-blue-50/60 text-themeBlue transition cursor-pointer">
+                                <div class="flex items-center justify-between gap-1">
+                                    <span class="font-heading font-extrabold text-xs sm:text-sm">Any Available Seat</span>
+                                    <i class="fa-solid fa-circle-check text-themeBlue text-xs"></i>
+                                </div>
+                                <p class="text-[10px] sm:text-[11px] text-themeMuted mt-1">Fastest seat confirmation</p>
+                            </button>
+
+                            <button type="button" onclick="selectSeatPref('Front AC Zone', this)" class="seat-pref-btn text-left p-3 sm:p-4 rounded-xl sm:rounded-2xl border border-themeBorder bg-themeSubtle/60 text-themeText hover:border-themeBlue hover:bg-themeWhite transition cursor-pointer">
+                                <div class="flex items-center justify-between gap-1">
+                                    <span class="font-heading font-extrabold text-xs sm:text-sm">Front AC Zone</span>
+                                    <i class="fa-solid fa-snowflake text-themeBlue/60 text-xs"></i>
+                                </div>
+                                <p class="text-[10px] sm:text-[11px] text-themeMuted mt-1">Near front cooling area</p>
+                            </button>
+
+                            <button type="button" onclick="selectSeatPref('Middle Quiet Zone', this)" class="seat-pref-btn text-left p-3 sm:p-4 rounded-xl sm:rounded-2xl border border-themeBorder bg-themeSubtle/60 text-themeText hover:border-themeBlue hover:bg-themeWhite transition cursor-pointer">
+                                <div class="flex items-center justify-between gap-1">
+                                    <span class="font-heading font-extrabold text-xs sm:text-sm">Middle Quiet Zone</span>
+                                    <i class="fa-solid fa-chair text-themeRed/70 text-xs"></i>
+                                </div>
+                                <p class="text-[10px] sm:text-[11px] text-themeMuted mt-1">Central silent cabins</p>
+                            </button>
+
+                            <button type="button" onclick="selectSeatPref('Back Corner Seat', this)" class="seat-pref-btn text-left p-3 sm:p-4 rounded-xl sm:rounded-2xl border border-themeBorder bg-themeSubtle/60 text-themeText hover:border-themeBlue hover:bg-themeWhite transition cursor-pointer">
+                                <div class="flex items-center justify-between gap-1">
+                                    <span class="font-heading font-extrabold text-xs sm:text-sm">Back Corner Seat</span>
+                                    <i class="fa-solid fa-book-open-reader text-themeBlue/60 text-xs"></i>
+                                </div>
+                                <p class="text-[10px] sm:text-[11px] text-themeMuted mt-1">Extra quiet corner desk</p>
+                            </button>
+
+                        </div>
+
+                        <div class="mt-3.5 p-3 rounded-xl bg-themeSubtle border border-themeBorder flex items-start gap-2 text-[10px] sm:text-[11px] text-themeMuted">
+                            <i class="fa-solid fa-shield-halved text-themeBlue mt-0.5 shrink-0"></i>
+                            <p id="seatRangeNotice">Exact seat number (1 to 73) is allotted at the reception desk after verifying availability for your selected shift.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- RIGHT (5 Cols): WHATSAPP ENQUIRY FORM CARD -->
+                <div class="lg:col-span-5 lg:sticky lg:top-24">
+                    <div class="bg-themeWhite rounded-2xl sm:rounded-3xl border border-themeBorder shadow-lg overflow-hidden">
+                        <div class="h-1.5 w-full bg-gradient-to-r from-themeBlue via-themeRed to-themeBlue"></div>
+                        <div class="p-4 sm:p-7">
+                            
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-themeRed text-themeWhite text-xs font-extrabold flex items-center justify-center">3</span>
+                                <span class="text-[11px] font-extrabold uppercase tracking-wider text-themeRed">Send Enquiry</span>
+                            </div>
+                            <h2 class="font-heading text-lg sm:text-2xl font-extrabold text-themeBlue mt-2">Check Seat Availability</h2>
+                            <p class="text-[11px] sm:text-xs text-themeMuted mt-1">Enter your name and mobile number to send an enquiry on WhatsApp.</p>
+
+                            <div class="mt-4 p-3.5 rounded-2xl bg-themeSubtle border border-themeBorder space-y-2 text-xs">
+                                <div class="flex justify-between items-center gap-2">
+                                    <span class="text-themeMuted font-medium shrink-0">Selected Shift:</span>
+                                    <span id="summaryShift" class="font-extrabold text-themeBlue text-right">Morning Shift</span>
+                                </div>
+                                <div class="flex justify-between items-center gap-2 pt-2 border-t border-themeBorder/70">
+                                    <span class="text-themeMuted font-medium shrink-0">Seat Preference:</span>
+                                    <span id="summarySeatPref" class="px-2.5 py-0.5 rounded-lg bg-themeWhite border border-themeBorder font-extrabold text-themeRed text-right">Any Available Seat</span>
+                                </div>
+                            </div>
+
+                            <form id="enquiryForm" class="mt-4 space-y-3.5">
+                                <div>
+                                    <label for="stuName" class="block text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-themeText mb-1">
+                                        Full Name <span class="text-themeRed">*</span>
+                                    </label>
+                                    <div class="relative">
+                                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-themeMuted text-xs">
+                                            <i class="fa-solid fa-user"></i>
+                                        </span>
+                                        <input 
+                                            type="text" 
+                                            id="stuName" 
+                                            required 
+                                            placeholder="Enter your full name" 
+                                            class="w-full pl-9 pr-3.5 py-2.5 sm:py-3 rounded-xl border border-themeBorder bg-themeSubtle/40 focus:bg-themeWhite focus:outline-none focus:border-themeBlue text-xs sm:text-sm font-medium transition"
+                                        >
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="stuPhone" class="block text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-themeText mb-1">
+                                        Mobile Number (WhatsApp) <span class="text-themeRed">*</span>
+                                    </label>
+                                    <div class="relative">
+                                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-themeMuted text-xs">
+                                            <i class="fa-solid fa-phone"></i>
+                                        </span>
+                                        <input 
+                                            type="tel" 
+                                            id="stuPhone" 
+                                            required 
+                                            pattern="[0-9]{10}" 
+                                            maxlength="10" 
+                                            placeholder="10-digit mobile number" 
+                                            class="w-full pl-9 pr-3.5 py-2.5 sm:py-3 rounded-xl border border-themeBorder bg-themeSubtle/40 focus:bg-themeWhite focus:outline-none focus:border-themeBlue text-xs sm:text-sm font-medium transition"
+                                        >
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="w-full py-3 sm:py-3.5 px-5 rounded-xl bg-themeRed text-themeWhite font-heading font-bold text-xs sm:text-sm hover:bg-themeRedHover shadow-md shadow-themeRed/25 transition flex items-center justify-center gap-2 cursor-pointer mt-1">
+                                    <i class="fa-brands fa-whatsapp text-base sm:text-lg"></i>
+                                    <span>Enquire on WhatsApp</span>
+                                    <i class="fa-solid fa-arrow-right text-xs"></i>
+                                </button>
+                            </form>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- 3. QUICK ADMISSION INFO -->
+    <section class="py-8 sm:py-12 bg-themeWhite border-t border-themeBorder">
+        <div class="max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8">
+            <div class="mb-4 sm:mb-6">
+                <span class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-widest text-themeRed">Before You Visit</span>
+                <h2 class="text-lg sm:text-2xl font-extrabold text-themeBlue mt-0.5">Quick Admission Info</h2>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-5 text-xs">
+                <div class="p-4 sm:p-5 rounded-2xl bg-themeSubtle border border-themeBorder card-hover flex items-start gap-3.5">
+                    <div class="w-10 h-10 rounded-xl bg-themeWhite border border-themeBorder text-themeRed flex items-center justify-center text-base shrink-0">
+                        <i class="fa-solid fa-id-card"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-heading font-extrabold text-themeText text-xs sm:text-sm mb-1">Documents Needed</h3>
+                        <p class="text-[11px] sm:text-xs text-themeMuted leading-relaxed">Bring 1 ID proof copy and 1 passport-size photo when visiting the desk for admission.</p>
+                    </div>
+                </div>
+                <div class="p-4 sm:p-5 rounded-2xl bg-themeSubtle border border-themeBorder card-hover flex items-start gap-3.5">
+                    <div class="w-10 h-10 rounded-xl bg-themeWhite border border-themeBorder text-themeBlue flex items-center justify-center text-base shrink-0">
+                        <i class="fa-solid fa-wifi"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-heading font-extrabold text-themeText text-xs sm:text-sm mb-1">Included Facilities</h3>
+                        <p class="text-[11px] sm:text-xs text-themeMuted leading-relaxed">5G Fiber Wi-Fi, central AC hall, wide cabins, desk lamp, power socket, 24×7 backup &amp; RO water.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. COMPACT FOOTER -->
+    <footer class="bg-themeBlue text-themeWhite border-t-4 border-themeRed py-5 sm:py-7">
+        <div class="max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-2 text-[11px] sm:text-xs text-slate-300 text-center">
+            <div class="flex items-center gap-2 select-none">
+                <div class="w-7 h-7 rounded-lg bg-themeWhite text-themeBlue flex items-center justify-center text-xs">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
+                <span id="footerBrandName" class="font-heading font-extrabold text-themeWhite text-xs sm:text-sm">Vidyapati <span class="text-themeRed">Library</span></span>
+                <span class="text-white/30">•</span>
+                <span>Mahendru, Patna</span>
+            </div>
+            <div class="flex items-center gap-4 font-medium">
+                <a href="index.html" class="hover:text-themeWhite transition">Home</a>
+                <a href="admin.html" class="hover:text-themeWhite transition">Admin Portal</a>
+                <span>&copy; 2026</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FLOATING FIXED WHATSAPP BUTTON -->
+    <a 
+        id="floatingWaBtn"
+        href="https://wa.me/919123456789?text=Hello%20Vidyapati%20Library%2C%20I%20want%20to%20enquire%20about%20seat%20availability." 
+        target="_blank" 
+        rel="noopener noreferrer"
+        aria-label="Chat on WhatsApp"
+        class="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-50 inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-heading font-bold text-xs sm:text-sm px-3.5 py-2.5 sm:px-5 sm:py-3 rounded-full shadow-lg shadow-emerald-600/30 hover:-translate-y-0.5 transition"
+    >
+        <i class="fa-brands fa-whatsapp text-lg sm:text-xl"></i>
+        <span class="hidden sm:inline">WhatsApp Enquiry</span>
+    </a>
+
+    <!-- 5. FIREBASE-CONNECTED ENQUIRY ENGINE -->
+    <script type="module">
+        import { LibraryAPI } from "./firebase-api.js";
+
+        let activeSettings = null;
+        let selectedShiftLabel = "";
+        let selectedSeatPref = "Any Available Seat";
+
+        const shiftIcons = {
+            morning: 'fa-solid fa-sun text-amber-300',
+            afternoon: 'fa-solid fa-cloud-sun text-themeRed',
+            evening: 'fa-solid fa-moon text-themeBlue',
+            fullday: 'fa-solid fa-crown text-amber-400'
+        };
+
+        window.selectShift = function(label, shortName, btnElement) {
+            selectedShiftLabel = label;
+            document.getElementById('summaryShift').innerText = shortName;
+
+            document.querySelectorAll('.shift-btn').forEach(btn => {
+                btn.className = 'shift-btn text-left p-3.5 sm:p-4 rounded-xl sm:rounded-2xl border border-themeBorder bg-themeSubtle/60 text-themeText hover:border-themeBlue hover:bg-themeWhite transition cursor-pointer';
+            });
+            btnElement.className = 'shift-btn text-left p-3.5 sm:p-4 rounded-xl sm:rounded-2xl border-2 border-themeBlue bg-themeBlue text-themeWhite shadow-sm transition cursor-pointer';
+        };
+
+        window.selectSeatPref = function(prefLabel, btnElement) {
+            selectedSeatPref = prefLabel;
+            document.getElementById('summarySeatPref').innerText = prefLabel;
+
+            document.querySelectorAll('.seat-pref-btn').forEach(btn => {
+                btn.className = 'seat-pref-btn text-left p-3 sm:p-4 rounded-xl sm:rounded-2xl border border-themeBorder bg-themeSubtle/60 text-themeText hover:border-themeBlue hover:bg-themeWhite transition cursor-pointer';
+            });
+            btnElement.className = 'seat-pref-btn text-left p-3 sm:p-4 rounded-xl sm:rounded-2xl border-2 border-themeBlue bg-blue-50/60 text-themeBlue transition cursor-pointer';
+        };
+
+        async function initStudentPage() {
+            activeSettings = await LibraryAPI.getSettings();
+
+            document.getElementById('seatRangeNotice').innerText = `Exact seat number (1 to ${activeSettings.totalSeats}) is allotted at the reception desk after verifying availability for your selected shift.`;
+            document.getElementById('floatingWaBtn').href = `https://wa.me/${activeSettings.whatsapp}?text=${encodeURIComponent(`Hello ${activeSettings.libraryName}, I want to enquire about seat availability.`)}`;
+
+            const shiftTabs = document.getElementById('shiftTabs');
+            shiftTabs.innerHTML = activeSettings.shifts.map((sh, idx) => {
+                const iconClass = shiftIcons[sh.id] || 'fa-regular fa-clock text-themeRed';
+                const fullLabel = `${sh.name} (${sh.time})`;
+                const isFirst = idx === 0;
+                const btnClass = isFirst
+                    ? 'shift-btn text-left p-3.5 sm:p-4 rounded-xl sm:rounded-2xl border-2 border-themeBlue bg-themeBlue text-themeWhite shadow-sm transition cursor-pointer'
+                    : 'shift-btn text-left p-3.5 sm:p-4 rounded-xl sm:rounded-2xl border border-themeBorder bg-themeSubtle/60 text-themeText hover:border-themeBlue hover:bg-themeWhite transition cursor-pointer';
+
+                if (isFirst) {
+                    selectedShiftLabel = fullLabel;
+                    document.getElementById('summaryShift').innerText = sh.name;
+                }
+
+                return `
+                    <button type="button" onclick="selectShift('${fullLabel.replace(/'/g, "\\'")}', '${sh.name.replace(/'/g, "\\'")}', this)" class="${btnClass}">
+                        <div class="flex justify-between items-center">
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider opacity-85">${sh.shortName || sh.name}</span>
+                            <i class="${iconClass} text-xs sm:text-sm"></i>
+                        </div>
+                        <p class="font-heading font-bold text-xs sm:text-sm mt-1">${sh.time}</p>
+                        <p class="text-[10px] opacity-80 mt-0.5">${sh.durationText ? sh.durationText + ' • ' : ''}₹${sh.fee}/mo</p>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        document.getElementById('enquiryForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('stuName').value.trim();
+            const phone = document.getElementById('stuPhone').value.trim();
+            const libName = activeSettings ? activeSettings.libraryName : 'Vidyapati Library';
+            const waNumber = activeSettings ? activeSettings.whatsapp : '919123456789';
+
+            const message = 
+`Hello *${libName}*,
+I would like to enquire about seat availability. Here are my details:
+
+*Name:* ${name}
+*Mobile:* ${phone}
+*Preferred Shift:* ${selectedShiftLabel}
+*Seat Preference:* ${selectedSeatPref}
+
+Please let me know the seat availability and fee details. Thank you!`;
+
+            window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`, '_blank');
+        });
+
+        initStudentPage();
+    </script>
+
+</body>
+</html>
