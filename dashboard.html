@@ -1007,9 +1007,46 @@ Thank you!`
             else if (event.target === feeModal) window.closeFeeListModal();
         };
 
+        // Back Button Guard: Bina Logout Puche Dashboard Se Bahar Na Jaaye
+        function setupBackButtonGuard() {
+            history.pushState({ dashboardGuard: true }, "", window.location.href);
+
+            window.addEventListener("popstate", () => {
+                // Agar koi modal khula hai toh pehle use band karo
+                const profileOpen = !document.getElementById('studentProfileModal').classList.contains('hidden');
+                const seatOpen = !document.getElementById('seatMapModal').classList.contains('hidden');
+                const feeOpen = !document.getElementById('feeListModal').classList.contains('hidden');
+
+                if (profileOpen) {
+                    window.closeStudentProfileModal();
+                    history.pushState({ dashboardGuard: true }, "", window.location.href);
+                    return;
+                }
+                if (seatOpen) {
+                    window.closeSeatMapModal();
+                    history.pushState({ dashboardGuard: true }, "", window.location.href);
+                    return;
+                }
+                if (feeOpen) {
+                    window.closeFeeListModal();
+                    history.pushState({ dashboardGuard: true }, "", window.location.href);
+                    return;
+                }
+
+                // Main dashboard par back dabane par logout confirm karo
+                const confirmLogout = confirm("Kya aap Owner Dashboard se logout karna chahte hain?");
+                if (confirmLogout) {
+                    LibraryAPI.logoutAdmin();
+                } else {
+                    history.pushState({ dashboardGuard: true }, "", window.location.href);
+                }
+            });
+        }
+
         // Strict Firebase Auth Guard -> Load Dashboard Data
         LibraryAPI.requireAuth(() => {
             loadAndRefreshDashboard();
+            setupBackButtonGuard();
         });
     </script>
 
