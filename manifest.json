@@ -1,0 +1,17 @@
+{
+  "name": "Vidyapati Library",
+  "short_name": "Vidyapati",
+  "description": "Focused study space and library portal for aspirants.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#111827",
+  "theme_color": "#dc2626",
+  "icons": [
+    {
+      "src": "/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
