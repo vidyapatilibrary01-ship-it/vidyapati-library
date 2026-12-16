@@ -57,16 +57,29 @@ export const LibraryAPI = {
     },
 
     async logoutAdmin() {
+        document.body.style.visibility = "hidden";
         await signOut(auth);
         window.location.replace("admin.html");
     },
 
     requireAuth(onAuthenticated) {
+        // Mobile back button dabane par purana cached page turant chhupa kar reload karo
+        window.addEventListener("pageshow", (event) => {
+            if (event.persisted) {
+                document.body.style.visibility = "hidden";
+                window.location.reload();
+            }
+        });
+
         onAuthStateChanged(auth, (user) => {
             if (!user) {
+                document.body.style.visibility = "hidden";
                 window.location.replace("admin.html");
-            } else if (typeof onAuthenticated === "function") {
-                onAuthenticated(user);
+            } else {
+                document.body.style.visibility = "visible";
+                if (typeof onAuthenticated === "function") {
+                    onAuthenticated(user);
+                }
             }
         });
     },
